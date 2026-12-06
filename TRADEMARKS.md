@@ -6,8 +6,8 @@ grant any right to use Sirdab's trademarks:
 - the names **Sirdab** and **Revenue Engine**,
 - the Sirdab and Revenue Engine logos and favicons
   (`artifacts/web/src/assets/brand/`, `artifacts/web/public/sirdab-favicon.*`),
-- the link-preview and share images (`artifacts/web/public/link-preview.png`,
-  `artifacts/web/public/og-*.jpg`).
+- the share images and the sign-in pattern (`artifacts/web/public/og-*.jpg`,
+  `artifacts/web/public/side-bg.png`).
 
 You are welcome to fork, modify and run the code. If you distribute a modified
 version or offer it as a hosted service, replace the names and assets above

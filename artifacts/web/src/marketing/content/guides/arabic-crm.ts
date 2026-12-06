@@ -2,7 +2,7 @@
 //
 // Every claim is checked against the app: the Arabic interface and its
 // right-to-left layout (src/lib/i18n), per-person language, `dir="auto"` on
-// record names, IBM Plex Sans Arabic from Sirdab One, and phone search
+// record names, Almarai for Arabic text (src/index.css), and phone search
 // (api-server/src/lib/queries.ts). A few admin setup screens are still in
 // English only, and the page says so.
 
@@ -37,7 +37,7 @@ export const arabicCrm: { en: Guide; ar: Guide } = {
             items: [
               "**Each person picks their language.** One colleague can work in Arabic while another works in English, in the same workspace, and either can switch at any time.",
               "**The choice follows you** across devices.",
-              "**Arabic typography.** Arabic text is set in IBM Plex Sans Arabic, a typeface drawn for screens.",
+              "**Arabic typography.** Arabic text is set in Almarai, a typeface drawn for screens.",
               "**Light and dark themes** in both languages.",
             ],
           },
@@ -168,7 +168,7 @@ export const arabicCrm: { en: Guide; ar: Guide } = {
             items: [
               "**كل شخص يختار لغته.** يعمل زميل بالعربية وآخر بالإنجليزية في مساحة العمل نفسها، ويستطيع أيٌّ منهما التبديل متى شاء.",
               "**اختيارك يرافقك** على كل أجهزتك.",
-              "**خط عربي واضح.** النصوص العربية مكتوبة بخط IBM Plex Sans Arabic المصمَّم للشاشات.",
+              "**خط عربي واضح.** النصوص العربية مكتوبة بخط «المراعي» (Almarai) المصمَّم للشاشات.",
               "**وضعان فاتح وداكن** في اللغتين.",
             ],
           },

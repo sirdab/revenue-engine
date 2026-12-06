@@ -41,14 +41,14 @@ import { formatMonthYear, getDefaultCurrency } from "@/lib/format";
 // ---------------------------------------------------------------------------
 // Chart theme — palette validated with the dataviz six-checks script:
 //  categorical: worst adjacent CVD ΔE 36.6 (target ≥12) on white
-//  funnel ordinal ramp: monotone teal, ΔL ≥ 0.06 steps, light end ≥2:1
+//  funnel ordinal ramp: monotone brand blue, ΔL ≥ 0.06 steps, light end ≥2:1
 // Categorical hues are assigned in FIXED order, never cycled; series beyond
 // the 6th fold into "Other". Status series (won/lost/open) use reserved
 // semantic colors keyed by entity so filtering never repaints them.
 // ---------------------------------------------------------------------------
 
 const CATEGORICAL = [
-  "#0d9488", // teal (brand)
+  "#0d9488", // teal
   "#4a3aa7", // violet
   "#eda100", // yellow (relief rule: tooltip + labels carry identity)
   "#2a78d6", // blue
@@ -58,12 +58,12 @@ const CATEGORICAL = [
 const MAX_SERIES = CATEGORICAL.length;
 
 const FUNNEL_RAMP = [
-  "#6cc3b6",
-  "#3fab9c",
-  "#189181",
-  "#0c7a6a",
-  "#086253",
-  "#054a3e",
+  "#89affe",
+  "#6192fd",
+  "#4174ed",
+  "#2e5ed4",
+  "#1946bb",
+  "#052ca0",
 ];
 
 // Reserved status colors — state, not identity; keyed, never positional.
@@ -408,7 +408,7 @@ function goalLine(goal: number | undefined, axis: "x" | "y") {
 
 // ---------------------------------------------------------------------------
 // Funnel — vertical columns, stages left→right (plain HTML). Bottom-anchored
-// bars wear the ordinal teal ramp; stage-to-stage conversion sits in the gap
+// bars wear the ordinal brand ramp; stage-to-stage conversion sits in the gap
 // between columns; win-rate headline from meta. Columns follow the mark spec:
 // ≤24px thick, 4px rounded data-end, square at the baseline, labels in ink.
 // ---------------------------------------------------------------------------

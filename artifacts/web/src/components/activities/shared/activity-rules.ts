@@ -12,7 +12,7 @@ export const REPLY_OUTCOMES = ["successful", "no_reply"] as const satisfies read
 
 /**
  * Closed without the thing having happened (no reply). Shown with the grey
- * missed mark rather than the teal check, so a failed attempt never reads as
+ * missed mark rather than the brand check, so a failed attempt never reads as
  * completed work.
  */
 export function closedUnsuccessful(a: {

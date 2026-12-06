@@ -13,8 +13,8 @@ const DRAG_THRESHOLD = 3;
 const SETTLE = "transform 150ms linear";
 
 /**
- * Segmented "how deals open" control (deals.openMode). The teal knob (same
- * green as the "+ Deal" button) tracks the cursor 1:1 while dragged and
+ * Segmented "how deals open" control (deals.openMode). The brand knob (same
+ * colour as the "+ Deal" button) tracks the cursor 1:1 while dragged and
  * commits instantly on release (no springy settle); a plain click glides.
  *
  * The knob's position is written straight to the DOM (not via React state) so

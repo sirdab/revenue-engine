@@ -14,7 +14,7 @@ import { useI18n } from "@/lib/i18n/i18n";
 
 // Self-contained "new activity" dialog (owns its open state). Shared by the
 // activities page and the home dashboard's quick-create; pass `trigger` to
-// replace the default teal button. The form is the shared ActivityComposer
+// replace the default brand button. The form is the shared ActivityComposer
 // with the deal and person pickers, since this dialog is opened
 // away from any deal; it shows the logged strip + Done after a log and
 // closes after a plan.
