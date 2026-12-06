@@ -81,7 +81,7 @@ function BrandPanel() {
     { icon: Sparkles, text: t("auth.shell.point.ai") },
   ];
   return (
-    <aside className="relative hidden w-[46%] max-w-[760px] shrink-0 overflow-hidden lg:flex lg:flex-col lg:justify-end">
+    <aside className="relative hidden w-[46%] max-w-[760px] shrink-0 overflow-hidden bg-brand-600 lg:flex lg:flex-col lg:justify-end">
       <img
         src="/side-bg.png"
         alt=""
@@ -90,8 +90,9 @@ function BrandPanel() {
           (e.currentTarget as HTMLImageElement).style.display = "none";
         }}
       />
-      {/* Deepens the lower half so the copy reads on any part of the image. */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#06262b]/90 via-[#06262b]/45 to-transparent" />
+      {/* The image is Sirdab's halftone pattern, white on transparent, over the
+          brand blue behind it. This deepens the lower half so the copy reads. */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0a1b45]/90 via-[#0a1b45]/40 to-transparent" />
 
       <div className="relative z-10 px-12 pb-14 xl:px-16">
         <PipelinePreview />
@@ -136,16 +137,16 @@ function PipelinePreview() {
       {columns.map((col, i) => (
         <div key={col.stage} className="space-y-2">
           <div className="flex items-center gap-1.5 px-1 text-[11px] font-medium text-white/70">
-            <span className={i === 2 ? "h-1.5 w-1.5 rounded-full bg-[#5fd3c4]" : "h-1.5 w-1.5 rounded-full bg-white/50"} />
+            <span className={i === 2 ? "h-1.5 w-1.5 rounded-full bg-brand-300" : "h-1.5 w-1.5 rounded-full bg-white/50"} />
             <span className="truncate">{col.stage}</span>
           </div>
           {col.deals.map((deal) => (
             <div key={deal.name} className="rounded-lg bg-white/90 p-2 shadow-sm">
-              <div dir="ltr" className="truncate text-start text-[11px] font-medium text-[#10282c]">
+              <div dir="ltr" className="truncate text-start text-[11px] font-medium text-[#111113]">
                 {deal.name}
               </div>
-              <div className="mt-1.5 h-1 rounded-full bg-[#10282c]/10">
-                <div className={`${deal.w} h-1 rounded-full bg-[#027787]`} />
+              <div className="mt-1.5 h-1 rounded-full bg-[#111113]/10">
+                <div className={`${deal.w} h-1 rounded-full bg-brand-600`} />
               </div>
             </div>
           ))}

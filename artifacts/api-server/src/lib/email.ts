@@ -50,9 +50,9 @@ export function shell(
 ): string {
   return `<!doctype html>
 <html>
-  <body style="margin:0;background:#eef2f4;font-family:'DM Sans',Inter,Arial,sans-serif;color:#1A212D;">
+  <body style="margin:0;background:#eef2f4;font-family:'Albert Sans','DM Sans',Inter,Arial,sans-serif;color:#1A212D;">
     <div style="max-width:${maxWidthPx}px;margin:0 auto;padding:40px 24px;">
-      <div style="background:linear-gradient(135deg,#039BA0,#0c7d80);border-radius:20px 20px 0 0;padding:28px 32px;">
+      <div style="background:linear-gradient(135deg,#2260F8,#1741AD);border-radius:20px 20px 0 0;padding:28px 32px;">
         <div style="font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.75);">${htmlEscape(APP_NAME)}</div>
         <div style="font-size:22px;font-weight:700;color:#ffffff;margin-top:4px;">${htmlEscape(title)}</div>
       </div>
@@ -68,7 +68,7 @@ export function shell(
 }
 
 function button(href: string, label: string): string {
-  return `<a href="${href}" style="display:inline-block;background:#039BA0;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 24px;border-radius:10px;">${label}</a>`;
+  return `<a href="${href}" style="display:inline-block;background:#2260F8;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 24px;border-radius:10px;">${label}</a>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -108,7 +108,7 @@ function buildResetEmail(
     ${button(resetUrl, "Reset password")}
     <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:24px 0 0;">
       If the button doesn't work, copy and paste this link into your browser:<br />
-      <a href="${resetUrl}" style="color:#039BA0;word-break:break-all;">${resetUrl}</a>
+      <a href="${resetUrl}" style="color:#2260F8;word-break:break-all;">${resetUrl}</a>
     </p>
     <p style="font-size:13px;line-height:1.6;color:#6b7280;margin:24px 0 0;">
       Didn't request this? You can safely ignore this email and your password stays the same.
@@ -179,7 +179,7 @@ export async function sendNotificationEmail(
       .join("")}
     ${
       p.ctaUrl
-        ? `<a href="${htmlEscape(p.ctaUrl)}" style="display:inline-block;margin-top:10px;background:#039BA0;color:#ffffff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:8px;text-decoration:none;">${htmlEscape(p.ctaLabel ?? "Open")}</a>`
+        ? `<a href="${htmlEscape(p.ctaUrl)}" style="display:inline-block;margin-top:10px;background:#2260F8;color:#ffffff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:8px;text-decoration:none;">${htmlEscape(p.ctaLabel ?? "Open")}</a>`
         : ""
     }
   `);
@@ -259,7 +259,7 @@ function buildAccountEmail(p: AccountCredentialsEmail): {
       </tr>
       <tr>
         <td style="padding:14px 16px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#6b7280;">Temporary password</td>
-        <td style="padding:14px 16px;font-size:15px;font-weight:700;color:#039BA0;font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:1px;">${htmlEscape(p.password)}</td>
+        <td style="padding:14px 16px;font-size:15px;font-weight:700;color:#2260F8;font-family:'SFMono-Regular',Consolas,monospace;letter-spacing:1px;">${htmlEscape(p.password)}</td>
       </tr>
     </table>
     ${button(p.loginUrl, "Sign in to Revenue Engine")}

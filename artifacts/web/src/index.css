@@ -1,5 +1,5 @@
 /* Sirdab One supplies the design system: the reset, the semantic tokens
-   (light and dark), the component styles and the fonts. tailwind.css maps
+   (light and dark) and the component styles. tailwind.css maps
    this app's own Tailwind utilities onto the same tokens, and replaces
    Tailwind's default palette, so use the semantic colours (foreground,
    muted-foreground, border, brand, success, warning, destructive, ...)
@@ -11,7 +11,6 @@
    base-then-responsive) must come last or a precompiled `.grid-cols-1`
    would beat this app's `lg:grid-cols-*`. */
 @import "@sirdab/one/styles.css";
-@import "@sirdab/one/fonts.css";
 @import "tailwindcss";
 @import "@sirdab/one/tailwind.css";
 @plugin "@tailwindcss/typography";
@@ -20,6 +19,97 @@
    part of the app: they have their own stylesheet and use no utilities. */
 @source "./";
 @source not "./marketing";
+
+/* ---- Sirdab's brand ---------------------------------------------------------
+   Sirdab One still ships the previous brand: a teal scale, Inter and IBM Plex
+   Sans Arabic. Until a release carries the new one, this block stands in.
+
+   Colour: only the ten steps of the brand scale are repainted, in Sirdab Blue
+   (#2260F8 at 600). One's own mapping is untouched (brand is 600 on light and
+   300 on dark, hover 700 / 200, subtle 50 / 900), so `text-brand`,
+   `bg-brand-subtle` and the rest follow, and white on brand stays above 5:1.
+
+   Type: Albert Sans for Latin and Almarai for Arabic, in place of One's
+   fonts.css (not imported any more). The files are the ones the public pages
+   vendor, with their licences: see marketing/fonts/README.md. Almarai has no
+   500 or 600, so regular answers for medium and bold for semibold.
+
+   Delete the block, and import "@sirdab/one/fonts.css" again, once One ships
+   the brand itself. */
+@font-face {
+  font-family: "Albert Sans";
+  src: url("./marketing/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Names and notes are customers' own: cover the rest of the Latin alphabets. */
+@font-face {
+  font-family: "Albert Sans";
+  src: url("./marketing/fonts/albert-sans-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Almarai";
+  src: url("./marketing/fonts/almarai-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E,
+    U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Almarai";
+  src: url("./marketing/fonts/almarai-arabic-700-normal.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E,
+    U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* In One's own layer and after it, with One's own selectors, so each rule
+   replaces its counterpart and the cascade between them stays as One wrote
+   it (the Arabic stack on [lang="ar"], Latin islands inside it). */
+@layer base {
+  :root,
+  .light {
+    --brand-50: #f0f5ff;
+    --brand-100: #dce7ff;
+    --brand-200: #bcd0ff;
+    --brand-300: #8fb0ff;
+    --brand-400: #5a8fff;
+    --brand-500: #3e78fb;
+    --brand-600: #2260f8;
+    --brand-700: #1a4fd6;
+    --brand-800: #1741ad;
+    --brand-900: #103662;
+  }
+  :root {
+    --font-sans: "SaudiRiyal", "Albert Sans", "Almarai", ui-sans-serif, system-ui,
+      -apple-system, sans-serif;
+    --font-arabic: "SaudiRiyal", "Almarai", "Albert Sans", "Noto Sans Arabic",
+      sans-serif;
+  }
+  [lang="ar"],
+  [dir="rtl"] {
+    --font-sans: var(--font-arabic);
+    --font-display: var(--font-arabic);
+  }
+  :is([lang="ar"], [dir="rtl"]) :is([lang="en"], .latin) {
+    --font-sans: "SaudiRiyal", "Albert Sans", "Almarai", "Noto Sans Arabic",
+      ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-sans);
+  }
+}
 
 @theme inline {
   /* Headings use One's display face. */
