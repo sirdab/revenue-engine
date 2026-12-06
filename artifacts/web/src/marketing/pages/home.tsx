@@ -42,6 +42,18 @@ function Ticks({ items }: { items: string[] }) {
   );
 }
 
+/** The brand's Route: one thin line between two markers. Decoration only. */
+function RouteArc() {
+  const hex = "0,-7 6.06,-3.5 6.06,3.5 0,7 -6.06,3.5 -6.06,-3.5";
+  return (
+    <svg className="route" viewBox="0 0 400 480" fill="none" aria-hidden="true" focusable="false">
+      <path d="M30 475C70 280 200 110 395 50" stroke="currentColor" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+      <polygon points={hex} transform="translate(136.4 234.4)" fill="currentColor" />
+      <polygon points={hex} transform="translate(286 98.5)" className="route__signal" />
+    </svg>
+  );
+}
+
 export function FaqList({ items, locale }: { items: Faq[]; locale: Locale }) {
   return (
     <div className="faq__list">
@@ -128,7 +140,8 @@ export function HomePage({ c, locale }: PageProps) {
         </dl>
       </section>
 
-      <section className="section section--ruled">
+      <section className="section section--band">
+        <RouteArc />
         <div className="wrap">
           <p className="display display--lg statement reveal">
             {h.statement.before}

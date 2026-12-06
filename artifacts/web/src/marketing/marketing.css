@@ -4,9 +4,10 @@
    Self-contained on purpose: no Tailwind, no Sirdab One, none of the app's
    styles. These pages ship this one stylesheet, so its tokens are its own.
    The look is paper and ink in Sirdab's brand: a cool off-white page, light
-   Albert Sans headlines, dashed hairlines, and product illustrations sitting
-   on marbled backdrops. Sirdab Blue is the one brand accent; Signal Orange
-   is kept to a marker dot and one backdrop.
+   Albert Sans headlines, dashed hairlines, square corners and flat surfaces,
+   and product illustrations sitting on marbled backdrops. Sirdab Blue is the
+   one brand accent; Signal Orange is kept to the hexagon markers and one
+   backdrop.
 
    Layout uses logical properties throughout, so the Arabic pages mirror with
    no second set of rules; what Arabic needs differently is at the end.
@@ -85,6 +86,8 @@
   --brand-soft: #5a8fff;
   --brand-tint: #e3ecff;
   --signal: #fd6944;
+  /* The brand's marker: a hexagon standing on a point, as in the symbol. */
+  --hex: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
 
   --copper: #c2622a;
   --copper-deep: #a04a14;
@@ -188,7 +191,6 @@ button {
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
-  border-radius: 0.35rem;
 }
 ::selection {
   background: rgba(34, 96, 248, 0.22);
@@ -199,7 +201,6 @@ button {
   inset-inline-start: 0.75rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  border-radius: 0.6rem;
   background: var(--ink);
   color: var(--paper);
   font-weight: 500;
@@ -243,11 +244,21 @@ button {
   display: inline-flex;
   align-items: baseline;
   gap: 0.7em;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.07em;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--brand);
+}
+/* Every overline starts at a marker. */
+.eyebrow::before {
+  content: "";
+  align-self: center;
+  width: 0.72em;
+  height: 0.8em;
+  flex: none;
+  background: var(--signal);
+  clip-path: var(--hex);
 }
 .eyebrow__n {
   color: var(--faint);
@@ -326,13 +337,13 @@ kbd {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.65rem;
   height: 2.9rem;
-  padding-inline: 1.4rem;
-  border-radius: 999px;
-  font-size: 0.9375rem;
+  padding-inline: 1.5rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
   transition:
@@ -353,10 +364,6 @@ kbd {
 .btn--ink {
   background: var(--ink);
   color: var(--paper);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 1px 2px rgba(17, 17, 19, 0.35),
-    0 6px 16px -6px rgba(17, 17, 19, 0.45);
 }
 .btn--ink:hover {
   background: #2a2a2d;
@@ -364,42 +371,36 @@ kbd {
 .btn--paper {
   background: var(--paper);
   color: var(--ink);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 1px 2px rgba(0, 0, 0, 0.4);
 }
 .btn--paper:hover {
   background: #fff;
 }
 .btn--ghost {
-  background: rgba(255, 255, 255, 0.5);
   color: var(--ink);
-  box-shadow:
-    inset 0 0 0 1px var(--line-2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 .btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow:
-    inset 0 0 0 1px var(--line-3),
-    inset 0 1px 0 #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 .btn--night {
-  background: var(--night-fill);
   color: var(--night-ink);
-  box-shadow: inset 0 0 0 1px var(--night-line-2);
+  box-shadow: inset 0 0 0 1px rgba(250, 250, 252, 0.5);
 }
 .btn--night:hover {
-  background: rgba(250, 250, 252, 0.11);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
 }
 .btn--sm {
   height: 2.6rem;
   padding-inline: 1.1rem;
+  font-size: 0.75rem;
 }
 .btn--lg {
   height: 3.3rem;
   padding-inline: 1.8rem;
-  font-size: 1rem;
+  font-size: 0.875rem;
 }
 .chip {
   display: inline-flex;
@@ -408,20 +409,16 @@ kbd {
   height: 2.1rem;
   padding-inline: 0.85rem 0.7rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow:
-    inset 0 0 0 1px var(--line-2),
-    inset 0 1px 0 #fff,
-    0 1px 2px rgba(17, 17, 19, 0.04);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-3);
   transition:
-    background-color 0.2s,
+    box-shadow 0.2s,
     color 0.2s;
+  box-shadow: inset 0 0 0 1px var(--line-3);
 }
 a.chip:hover {
-  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--ink);
   color: var(--ink);
 }
 .chip svg {
@@ -430,11 +427,11 @@ a.chip:hover {
   color: var(--faint);
 }
 .chip__dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
+  width: 0.55rem;
+  height: 0.62rem;
+  flex: none;
   background: var(--signal);
-  box-shadow: 0 0 0 0.2rem rgba(253, 105, 68, 0.18);
+  clip-path: var(--hex);
 }
 
 /* ---- Navigation ---------------------------------------------------------- */
@@ -460,18 +457,13 @@ a.chip:hover {
   gap: 0.15rem;
   height: var(--nav-h);
   padding-inline: 0.45rem;
-  border-radius: 0.95rem;
   background: rgba(245, 245, 247, 0.74);
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
   backdrop-filter: blur(14px) saturate(1.6);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 1px 2px rgba(17, 17, 19, 0.05),
-    0 10px 28px -14px rgba(17, 17, 19, 0.22);
   transition:
     background-color 0.3s,
     box-shadow 0.3s;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .nav__brand {
   padding-inline: 0.75rem 1rem;
@@ -505,7 +497,6 @@ a.chip:hover {
   gap: 0.4rem;
   height: 2.6rem;
   padding-inline: 0.9rem;
-  border-radius: 0.65rem;
   font-size: 0.9375rem;
   font-weight: 450;
   color: var(--ink-3);
@@ -531,7 +522,6 @@ a.chip:hover {
   display: none;
   width: 2.6rem;
   height: 2.6rem;
-  border-radius: 0.65rem;
   align-items: center;
   justify-content: center;
   color: var(--ink);
@@ -555,15 +545,12 @@ a.chip:hover {
   width: min(100% - 2rem, 85rem);
   margin: 0.5rem auto 0;
   padding: 0.5rem;
-  border-radius: 0.95rem;
   background: rgba(245, 245, 247, 0.94);
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
   backdrop-filter: blur(16px) saturate(1.6);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    0 20px 40px -18px rgba(17, 17, 19, 0.35);
   display: grid;
   gap: 0.15rem;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .nav__sheet[hidden] {
   display: none;
@@ -577,10 +564,7 @@ a.chip:hover {
 /* Over a dark section the tiles turn dark with it (client.ts toggles this). */
 .nav--dark .nav__tile {
   background: rgba(29, 29, 31, 0.72);
-  box-shadow:
-    inset 0 0 0 1px var(--night-line),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 10px 28px -14px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 0 0 1px var(--night-line);
 }
 .nav--dark .nav__brand,
 .nav--dark .nav__toggle {
@@ -604,7 +588,6 @@ a.chip:hover {
 .nav--dark .nav__actions .btn--ink {
   background: var(--paper);
   color: var(--ink);
-  box-shadow: inset 0 1px 0 #fff;
 }
 
 /* ---- Hero ---------------------------------------------------------------- */
@@ -1361,8 +1344,38 @@ a.chip:hover {
 }
 
 /* ---- Statement ----------------------------------------------------------- */
+.section--band {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.section--band .wrap {
+  position: relative;
+}
+/* The Route, running off the far corner behind the statement. */
+.route {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  height: 100%;
+  width: auto;
+  color: var(--brand);
+  pointer-events: none;
+}
+.route__signal {
+  fill: var(--signal);
+}
+[dir="rtl"] .route {
+  transform: scaleX(-1);
+}
+/* Only where it has room to clear the words. */
+@media (max-width: 1240px) {
+  .route {
+    display: none;
+  }
+}
 .statement {
-  max-width: 21em;
+  max-width: 16em;
 }
 .statement em {
   font-style: normal;
@@ -1510,12 +1523,8 @@ a.chip:hover {
   gap: 0.6rem;
   align-content: start;
   padding: 1.5rem 1.5rem 1.6rem;
-  border-radius: 1rem;
   background: rgba(255, 255, 255, 0.62);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    inset 0 1px 0 #fff,
-    0 1px 2px rgba(17, 17, 19, 0.03);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .card__icon {
   display: grid;
@@ -1523,10 +1532,8 @@ a.chip:hover {
   width: 2.5rem;
   height: 2.5rem;
   margin-block-end: 0.5rem;
-  border-radius: 0.7rem;
-  background: var(--paper-2);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--ink);
+  background: var(--brand);
+  color: #fff;
 }
 .card__icon svg {
   width: 1.2rem;
@@ -1619,12 +1626,8 @@ a.chip:hover {
   gap: 1.4rem;
   align-content: start;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: 1.15rem;
   background: var(--raised);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    0 1px 2px rgba(17, 17, 19, 0.04),
-    0 24px 48px -32px rgba(17, 17, 19, 0.28);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 .plan--tint {
   background: var(--paper-2);
@@ -1648,8 +1651,8 @@ a.chip:hover {
 .plan__badge {
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  background: var(--brand-tint);
-  color: var(--brand-deep);
+  box-shadow: inset 0 0 0 1px var(--brand);
+  color: var(--brand);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -1748,11 +1751,9 @@ a.chip:hover {
   justify-items: center;
   gap: 1.5rem;
   padding: clamp(4rem, 9vw, 7.5rem) var(--gutter) clamp(5rem, 12vw, 10rem);
-  border-radius: 1.5rem;
   background: #0f2247 url("./art/dusk.webp") center bottom / cover;
   text-align: center;
   color: #d9dbe4;
-  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.3);
 }
 .closer > * {
   position: relative;
@@ -1829,8 +1830,8 @@ a.chip:hover {
   align-items: center;
   gap: 0.45rem;
   height: 1.9rem;
-  padding-inline: 0.7rem;
-  border-radius: 0.4rem;
+  padding-inline: 0.8rem;
+  border-radius: 999px;
   box-shadow: inset 0 0 0 1px var(--night-line-2);
   font-size: 0.8125rem;
   color: var(--night-2-ink);
@@ -1994,10 +1995,10 @@ a.chip:hover {
 .bullets li::before {
   content: "";
   width: 0.4rem;
-  height: 0.4rem;
-  margin-block-start: 0.65em;
-  border-radius: 50%;
-  background: var(--brand);
+  height: 0.46rem;
+  margin-block-start: 0.62em;
+  background: var(--signal);
+  clip-path: var(--hex);
 }
 .bullets strong {
   font-weight: 500;
@@ -2039,12 +2040,8 @@ a.chip:hover {
 .code {
   position: relative;
   max-width: 46rem;
-  border-radius: 0.9rem;
   background: var(--night);
   color: #e4e4e5;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 18px 36px -24px rgba(17, 17, 19, 0.6);
   overflow: hidden;
 }
 .code__bar {
@@ -2063,7 +2060,6 @@ a.chip:hover {
   gap: 0.4rem;
   height: 1.9rem;
   padding-inline: 0.65rem;
-  border-radius: 0.45rem;
   font-size: 0.8125rem;
   color: var(--night-muted);
   transition:
@@ -2094,7 +2090,6 @@ a.chip:hover {
 .table {
   max-width: 100%;
   overflow-x: auto;
-  border-radius: 0.9rem;
   background: rgba(255, 255, 255, 0.6);
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -2161,7 +2156,6 @@ a.chip:hover {
   gap: 0.9rem;
   max-width: 46rem;
   padding: 1.1rem 1.25rem;
-  border-radius: 0.9rem;
   background: var(--brand-tint);
   color: #193d96;
 }
@@ -2246,7 +2240,17 @@ a.chip:hover {
 }
 :lang(ar) .eyebrow {
   font-size: 0.875rem;
+  letter-spacing: 0;
   text-transform: none;
+}
+/* Arabic has no capitals, and reads badly letter-spaced. */
+:lang(ar) .btn {
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:lang(ar) .btn--sm {
+  font-size: 0.875rem;
 }
 :lang(ar) .job__title {
   line-height: 1.5;
@@ -2474,9 +2478,6 @@ a.chip:hover {
   }
   .plans {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .closer {
-    border-radius: 1.1rem;
   }
   .hero__cta .btn {
     flex: 1 1 100%;
