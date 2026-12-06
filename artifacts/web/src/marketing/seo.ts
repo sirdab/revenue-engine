@@ -178,7 +178,7 @@ export function headTags(c: Content, route: Route): string {
     ...alternates,
     `<link rel="alternate" hreflang="x-default" href="${pageUrl(page, DEFAULT_LOCALE)}" />`,
     `<meta name="application-name" content="${esc(SITE.name)}" />`,
-    `<meta name="theme-color" content="#f5f6f1" />`,
+    `<meta name="theme-color" content="#f5f5f7" />`,
     `<meta name="color-scheme" content="light" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(SITE.name)}" />`,

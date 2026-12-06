@@ -22,32 +22,32 @@
   background-size: cover;
   background-position: center;
   box-shadow:
-    inset 0 0 0 1px rgba(26, 22, 20, 0.14),
-    0 1px 2px rgba(26, 22, 20, 0.05);
+    inset 0 0 0 1px rgba(17, 17, 19, 0.14),
+    0 1px 2px rgba(17, 17, 19, 0.05);
   container-type: inline-size;
 }
-.frame--copper {
-  background-color: #d39a70;
-  background-image: url("../art/copper.webp");
+.frame--orange {
+  background-color: #fea68d;
+  background-image: url("../art/orange.webp");
 }
-.frame--greige {
-  background-color: #8a7d70;
-  background-image: url("../art/greige.webp");
+.frame--slate {
+  background-color: #84848a;
+  background-image: url("../art/slate.webp");
 }
-.frame--mauve {
-  background-color: #9b859a;
-  background-image: url("../art/mauve.webp");
+.frame--sky {
+  background-color: #a5c0ff;
+  background-image: url("../art/sky.webp");
 }
-.frame--teal {
-  background-color: #4f958f;
-  background-image: url("../art/teal.webp");
+.frame--blue {
+  background-color: #3a72f9;
+  background-image: url("../art/blue.webp");
 }
-.frame--sand {
-  background-color: #d8bd92;
-  background-image: url("../art/sand.webp");
+.frame--mist {
+  background-color: #d0d0d4;
+  background-image: url("../art/mist.webp");
 }
 .frame--dusk {
-  background-color: #27324a;
+  background-color: #0f2247;
   background-image: url("../art/dusk.webp");
 }
 /* Fine grain, so the gradients read as pigment rather than as a screen. */
@@ -68,7 +68,7 @@
   z-index: 1;
   font-size: clamp(9.4px, 1.62cqw, 14.5px);
   line-height: 1.38;
-  color: #2a2623;
+  color: #272729;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -98,10 +98,10 @@
   display: none;
 }
 .ghost {
-  --ghost: #1a1614;
+  --ghost: #111113;
   --ghost-edge: #fff;
-  --ghost-ring: rgba(2, 119, 135, 0.85);
-  --ghost-shadow: rgba(26, 22, 20, 0.4);
+  --ghost-ring: rgba(34, 96, 248, 0.85);
+  --ghost-shadow: rgba(17, 17, 19, 0.4);
   position: absolute;
   inset-block-start: 0;
   left: 0;
@@ -168,9 +168,9 @@
   backdrop-filter: blur(1.1em) saturate(1.5);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.75),
-    0 0 0 1px rgba(40, 28, 18, 0.07),
-    0 1.5em 2.8em -1.4em rgba(40, 24, 10, 0.5),
-    0 0.1em 0.3em rgba(26, 22, 20, 0.1);
+    0 0 0 1px rgba(12, 16, 32, 0.07),
+    0 1.5em 2.8em -1.4em rgba(12, 16, 32, 0.5),
+    0 0.1em 0.3em rgba(17, 17, 19, 0.1);
 }
 /* Blurring what is behind a card costs a pass on every frame the paint moves,
    and a card this opaque barely shows it: let it go once the paint is live. */
@@ -182,11 +182,11 @@
    through it as lines. */
 .v-req,
 .v-viz {
-  background: #fdfcfa;
+  background: #fcfcfd;
 }
 .g--dark {
-  background: rgba(30, 26, 24, 0.9);
-  color: #eceae5;
+  background: rgba(27, 27, 29, 0.9);
+  color: #eaeaeb;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.1),
     0 1.5em 2.8em -1.4em rgba(0, 0, 0, 0.7);
@@ -197,29 +197,29 @@
   gap: 0.7em;
   height: 3.1em;
   padding-inline: 1.05em;
-  border-block-end: 1px solid rgba(26, 22, 20, 0.08);
+  border-block-end: 1px solid rgba(17, 17, 19, 0.08);
   font-weight: 500;
   white-space: nowrap;
 }
 .g__head svg {
   width: 1.15em;
   height: 1.15em;
-  color: #7a7672;
+  color: #76767a;
   flex: none;
 }
 .g__head .g__end {
   margin-inline-start: auto;
-  color: #7a7672;
+  color: #76767a;
   font-weight: 400;
   font-size: 0.9em;
 }
 .g-t {
   font-weight: 500;
-  color: #1f1b19;
+  color: #1c1c1e;
   letter-spacing: -0.008em;
 }
 .g-s {
-  color: #6f6b67;
+  color: #6b6b6f;
   font-size: 0.9em;
 }
 .g-row {
@@ -239,8 +239,8 @@
   height: 2.15em;
   flex: none;
   border-radius: 50%;
-  background: #ebe6de;
-  color: #4d4945;
+  background: #e6e6e8;
+  color: #49494c;
   font-size: 0.74em;
   font-weight: 600;
 }
@@ -249,9 +249,9 @@
   height: 3em;
   font-size: 0.95em;
 }
-.g-av--teal {
-  background: #d5ecea;
-  color: #025f6b;
+.g-av--blue {
+  background: #dbe7ff;
+  color: #1a4fd6;
 }
 .g-av--copper {
   background: #f5ddc9;
@@ -272,19 +272,19 @@
   height: 1.75em;
   padding-inline: 0.6em;
   border-radius: 0.45em;
-  background: rgba(26, 22, 20, 0.06);
+  background: rgba(17, 17, 19, 0.06);
   font-size: 0.82em;
   font-weight: 500;
-  color: #4d4945;
+  color: #49494c;
   white-space: nowrap;
 }
 .g-tag svg {
   width: 1em;
   height: 1em;
 }
-.g-tag--teal {
-  background: #d9eeec;
-  color: #025f6b;
+.g-tag--blue {
+  background: #dfe9fe;
+  color: #1a4fd6;
 }
 .g-tag--amber {
   background: #f8e9c9;
@@ -306,16 +306,16 @@
   height: 2.2em;
   flex: none;
   border-radius: 0.6em;
-  background: rgba(26, 22, 20, 0.06);
-  color: #4d4945;
+  background: rgba(17, 17, 19, 0.06);
+  color: #49494c;
 }
 .g-ico svg {
   width: 1.15em;
   height: 1.15em;
 }
-.g-ico--teal {
-  background: #d9eeec;
-  color: #027787;
+.g-ico--blue {
+  background: #dfe9fe;
+  color: #2260f8;
 }
 .g-ico--copper {
   background: #f8e2d0;
@@ -340,7 +340,7 @@
   height: 1.3em;
   flex: none;
   border-radius: 0.35em;
-  box-shadow: inset 0 0 0 1.5px rgba(26, 22, 20, 0.28);
+  box-shadow: inset 0 0 0 1.5px rgba(17, 17, 19, 0.28);
   color: transparent;
   transition:
     background-color 0.25s,
@@ -348,7 +348,7 @@
     color 0.25s;
 }
 .g-check--on {
-  background: #027787;
+  background: #2260f8;
   box-shadow: none;
   color: #fff;
 }
@@ -370,10 +370,10 @@
   padding-inline: 0.85em;
   border-radius: 0.55em;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(26, 22, 20, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.16);
   font-size: 0.9em;
   font-weight: 500;
-  color: #2a2623;
+  color: #272729;
   white-space: nowrap;
   transition:
     opacity 0.3s,
@@ -386,9 +386,9 @@
   flex: none;
 }
 .g-btn--ink {
-  background: #1f1b19;
+  background: #1c1c1e;
   box-shadow: none;
-  color: #f4f3ee;
+  color: #f3f3f4;
 }
 .g-btn.is-off {
   opacity: 0.42;
@@ -430,15 +430,15 @@
   align-content: start;
   padding: 0.7em 0.6em 0.8em;
   border-radius: 0.7em;
-  background: rgba(26, 22, 20, 0.045);
+  background: rgba(17, 17, 19, 0.045);
   min-height: 21em;
   transition:
     background-color 0.25s,
     box-shadow 0.25s;
 }
 .v-col.is-target {
-  background: rgba(2, 119, 135, 0.07);
-  box-shadow: inset 0 0 0 1px rgba(2, 119, 135, 0.28);
+  background: rgba(34, 96, 248, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(34, 96, 248, 0.28);
 }
 .v-col__head {
   display: flex;
@@ -449,12 +449,12 @@
 }
 .v-col__head b {
   font-weight: 600;
-  color: #1f1b19;
+  color: #1c1c1e;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .v-col__head span {
-  color: #7a7672;
+  color: #76767a;
   font-size: 0.86em;
 }
 .v-col__head span:last-child {
@@ -468,15 +468,15 @@
   border-radius: 0.6em;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(26, 22, 20, 0.07),
-    0 1px 2px rgba(26, 22, 20, 0.08);
+    0 0 0 1px rgba(17, 17, 19, 0.07),
+    0 1px 2px rgba(17, 17, 19, 0.08);
 }
 .v-deal__t {
   display: flex;
   gap: 0.5em;
   align-items: baseline;
   font-weight: 500;
-  color: #1f1b19;
+  color: #1c1c1e;
 }
 .v-deal__t .dot {
   transform: translateY(-0.08em);
@@ -485,12 +485,12 @@
   display: flex;
   align-items: center;
   gap: 0.6em;
-  color: #6f6b67;
+  color: #6b6b6f;
   font-size: 0.9em;
   white-space: nowrap;
 }
 .v-deal__m b {
-  color: #1f1b19;
+  color: #1c1c1e;
   font-weight: 600;
 }
 .v-deal__m .g-tag {
@@ -505,8 +505,8 @@
   width: 94%;
   transform: rotate(-2.4deg);
   box-shadow:
-    0 0 0 1px rgba(26, 22, 20, 0.1),
-    0 1.4em 2.2em -0.9em rgba(40, 24, 10, 0.55);
+    0 0 0 1px rgba(17, 17, 19, 0.1),
+    0 1.4em 2.2em -0.9em rgba(12, 16, 32, 0.55);
   animation: hover-held 5s ease-in-out infinite;
 }
 [dir="rtl"] .v-deal--lift {
@@ -520,26 +520,26 @@
   z-index: 9;
   margin: 0;
   box-shadow:
-    0 0 0 1px rgba(26, 22, 20, 0.1),
-    0 1.6em 2.4em -0.9em rgba(40, 24, 10, 0.6);
+    0 0 0 1px rgba(17, 17, 19, 0.1),
+    0 1.6em 2.4em -0.9em rgba(12, 16, 32, 0.6);
   will-change: transform;
 }
 .v-deal--slot {
   height: 4.6em;
-  background: rgba(2, 119, 135, 0.06);
+  background: rgba(34, 96, 248, 0.06);
   box-shadow: none;
-  border: 1.5px dashed rgba(2, 119, 135, 0.45);
+  border: 1.5px dashed rgba(34, 96, 248, 0.45);
 }
 /* Where a card that has been picked up came from. */
 .v-deal--gap {
-  background: rgba(26, 22, 20, 0.03);
-  border-color: rgba(26, 22, 20, 0.2);
+  background: rgba(17, 17, 19, 0.03);
+  border-color: rgba(17, 17, 19, 0.2);
 }
 @keyframes v-landed {
   from {
     box-shadow:
-      0 0 0 1.5px rgba(2, 119, 135, 0.85),
-      0 0 0 0.4em rgba(2, 119, 135, 0.16);
+      0 0 0 1.5px rgba(34, 96, 248, 0.85),
+      0 0 0 0.4em rgba(34, 96, 248, 0.16);
   }
 }
 .v-deal.is-landed {
@@ -564,7 +564,7 @@
   align-items: center;
   gap: 0.7em;
   font-size: 0.84em;
-  color: #6f6b67;
+  color: #6b6b6f;
   white-space: nowrap;
 }
 .v-req__bar::before {
@@ -576,7 +576,7 @@
   flex: 1;
   height: 0.45em;
   border-radius: 999px;
-  background: rgba(26, 22, 20, 0.08);
+  background: rgba(17, 17, 19, 0.08);
   overflow: hidden;
 }
 .v-req__bar i::after {
@@ -595,7 +595,7 @@
   transform-origin: right;
 }
 .v-req.is-complete .v-req__bar i::after {
-  background: #027787;
+  background: #2260f8;
 }
 .v-req__f {
   display: grid;
@@ -609,7 +609,7 @@
   color: #b0452f;
 }
 .v-req__v {
-  color: #57534f;
+  color: #535356;
   font-size: 0.92em;
   white-space: nowrap;
 }
@@ -621,16 +621,16 @@
   border-radius: 0.45em;
   background: #fff;
   box-shadow: inset 0 0 0 1px rgba(176, 69, 47, 0.4);
-  color: #1f1b19;
+  color: #1c1c1e;
   transition: box-shadow 0.25s;
 }
 .v-req__f.is-focus .v-req__v {
   box-shadow:
-    inset 0 0 0 1.5px #027787,
-    0 0 0 0.22em rgba(2, 119, 135, 0.14);
+    inset 0 0 0 1.5px #2260f8,
+    0 0 0 0.22em rgba(34, 96, 248, 0.14);
 }
 .v-req__f.is-filled .v-req__v {
-  box-shadow: inset 0 0 0 1px rgba(2, 119, 135, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(34, 96, 248, 0.4);
 }
 .v-req__foot {
   display: flex;
@@ -649,9 +649,9 @@
   height: 2.7em;
   padding-inline: 0.85em 1.1em;
   border-radius: 0.7em;
-  background: #1f1b19;
-  box-shadow: 0 1.2em 2.2em -1em rgba(26, 22, 20, 0.7);
-  color: #f4f3ee;
+  background: #1c1c1e;
+  box-shadow: 0 1.2em 2.2em -1em rgba(17, 17, 19, 0.7);
+  color: #f3f3f4;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -683,11 +683,11 @@
   align-items: baseline;
 }
 .v-fields dt {
-  color: #7a7672;
+  color: #76767a;
   font-size: 0.9em;
 }
 .v-fields dd {
-  color: #1f1b19;
+  color: #1c1c1e;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -703,14 +703,14 @@
   margin-inline-start: auto;
   padding: 0.18em;
   border-radius: 0.6em;
-  background: rgba(26, 22, 20, 0.06);
+  background: rgba(17, 17, 19, 0.06);
   font-size: 0.8em;
   font-weight: 400;
 }
 .v-tabs span {
   padding: 0.24em 0.62em;
   border-radius: 0.45em;
-  color: #6f6b67;
+  color: #6b6b6f;
   transition:
     background-color 0.25s,
     color 0.25s,
@@ -718,8 +718,8 @@
 }
 .v-tabs .is-on {
   background: #fff;
-  box-shadow: 0 1px 2px rgba(26, 22, 20, 0.14);
-  color: #1f1b19;
+  box-shadow: 0 1px 2px rgba(17, 17, 19, 0.14);
+  color: #1c1c1e;
   font-weight: 500;
 }
 .v-timeline__list {
@@ -736,7 +736,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: 0.8em;
   padding-block: 0.72em;
-  border-block-end: 1px solid rgba(26, 22, 20, 0.07);
+  border-block-end: 1px solid rgba(17, 17, 19, 0.07);
 }
 .v-event:last-child {
   border-block-end: 0;
@@ -753,14 +753,14 @@
 }
 .v-event p {
   margin-block-start: 0.2em;
-  color: #57534f;
+  color: #535356;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .v-event .mention {
-  background: #d9eeec;
-  color: #025f6b;
+  background: #dfe9fe;
+  color: #1a4fd6;
 }
 /* Hung from its top edge: the box stays put and the results open below it. */
 .v-search {
@@ -774,13 +774,13 @@
   gap: 0.7em;
   height: 3.2em;
   padding-inline: 1.05em;
-  border-block-end: 1px solid rgba(26, 22, 20, 0.08);
-  color: #1f1b19;
+  border-block-end: 1px solid rgba(17, 17, 19, 0.08);
+  color: #1c1c1e;
 }
 .v-search__q svg {
   width: 1.15em;
   height: 1.15em;
-  color: #7a7672;
+  color: #76767a;
   flex: none;
 }
 .v-search__in {
@@ -802,15 +802,15 @@
   direction: inherit;
   text-align: start;
   font-family: inherit;
-  color: #8a8682;
+  color: #86868a;
 }
 .v-search__q kbd {
   margin-inline-start: auto;
   padding: 0.1em 0.45em;
   border-radius: 0.35em;
-  background: rgba(26, 22, 20, 0.07);
+  background: rgba(17, 17, 19, 0.07);
   font-size: 0.82em;
-  color: #6f6b67;
+  color: #6b6b6f;
 }
 .v-search__res {
   min-height: 5.5em;
@@ -818,7 +818,7 @@
 .v-search__group {
   padding: 0.6em 1.1em 0;
   font-size: 0.78em;
-  color: #7a7672;
+  color: #76767a;
 }
 .v-search__hit {
   display: flex;
@@ -827,7 +827,7 @@
   margin: 0.3em 0.45em 0.45em;
   padding: 0.55em 0.65em;
   border-radius: 0.55em;
-  background: rgba(2, 119, 135, 0.08);
+  background: rgba(34, 96, 248, 0.08);
 }
 .v-search__hit .g-t,
 .v-search__hit .g-s {
@@ -843,7 +843,7 @@
   vertical-align: 0.1em;
 }
 .v-search__hit mark {
-  background: rgba(2, 119, 135, 0.22);
+  background: rgba(34, 96, 248, 0.22);
   color: inherit;
   border-radius: 0.2em;
   padding-inline: 0.1em;
@@ -873,8 +873,8 @@
   border-radius: 999px;
   background: #fff;
   box-shadow:
-    0 0 0 1px rgba(26, 22, 20, 0.08),
-    0 0.6em 1.2em -0.6em rgba(40, 24, 10, 0.5);
+    0 0 0 1px rgba(17, 17, 19, 0.08),
+    0 0.6em 1.2em -0.6em rgba(12, 16, 32, 0.5);
   white-space: nowrap;
 }
 .v-chip .g-t {
@@ -884,7 +884,7 @@
 }
 .v-chip b {
   font-weight: 600;
-  color: #57534f;
+  color: #535356;
   font-size: 0.92em;
 }
 .v-node {
@@ -903,9 +903,9 @@
 .v-node.is-lit {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.75),
-    0 0 0 2px rgba(2, 119, 135, 0.6),
-    0 0 0 0.45em rgba(2, 119, 135, 0.13),
-    0 1.5em 2.8em -1.4em rgba(40, 24, 10, 0.5);
+    0 0 0 2px rgba(34, 96, 248, 0.6),
+    0 0 0 0.45em rgba(34, 96, 248, 0.13),
+    0 1.5em 2.8em -1.4em rgba(12, 16, 32, 0.5);
 }
 /* A step the deal never reached. */
 .v-node.is-idle {
@@ -916,14 +916,14 @@
   font-weight: 500;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #8a8682;
+  color: #86868a;
 }
 .v-node p {
-  color: #1f1b19;
+  color: #1c1c1e;
   font-weight: 500;
 }
 .v-node p span {
-  color: #6f6b67;
+  color: #6b6b6f;
   font-weight: 400;
 }
 /* One condition, with the mark of how the deal answered it. */
@@ -941,7 +941,7 @@
   height: 1.15em;
   flex: none;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px rgba(26, 22, 20, 0.22);
+  box-shadow: inset 0 0 0 1.5px rgba(17, 17, 19, 0.22);
   transition:
     background-color 0.25s,
     box-shadow 0.25s,
@@ -956,7 +956,7 @@
   opacity: 0;
 }
 .v-node__c.is-yes i {
-  background: #027787;
+  background: #2260f8;
   box-shadow: none;
 }
 /* A tick, from two strokes. */
@@ -1022,8 +1022,8 @@
   border-radius: 50%;
   background: #fff;
   box-shadow:
-    0 0 0 2px #027787,
-    0 0 0.8em 0.2em rgba(2, 119, 135, 0.45);
+    0 0 0 2px #2260f8,
+    0 0 0.8em 0.2em rgba(34, 96, 248, 0.45);
   opacity: 0;
 }
 @keyframes v-travel {
@@ -1067,7 +1067,7 @@
 .v-rota .is-next {
   box-shadow:
     0 0 0 2px #fff,
-    0 0 0 3.5px #027787;
+    0 0 0 3.5px #2260f8;
   transform: scale(1.1);
 }
 .v-rule__last {
@@ -1086,7 +1086,7 @@
   width: 1em;
   height: 1em;
   flex: none;
-  color: #a39f9a;
+  color: #9f9fa3;
 }
 .v-rule__last .g-t {
   font-size: 0.92em;
@@ -1112,8 +1112,8 @@
   margin-block-start: 0.5em;
   padding: 0.6em 0.8em 0.7em;
   border-radius: 0.5em;
-  border-inline-start: 0.25em solid #027787;
-  background: rgba(26, 22, 20, 0.045);
+  border-inline-start: 0.25em solid #2260f8;
+  background: rgba(17, 17, 19, 0.045);
 }
 .v-slack__card > .g-t {
   display: block;
@@ -1127,12 +1127,12 @@
 }
 .v-slack__f dt {
   font-size: 0.76em;
-  color: #7a7672;
+  color: #76767a;
 }
 .v-slack__f dd {
   font-size: 0.92em;
   font-weight: 500;
-  color: #1f1b19;
+  color: #1c1c1e;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1148,7 +1148,7 @@
   padding-inline: 0.65em;
   border-radius: 0.4em;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(26, 22, 20, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.16);
   font-size: 0.8em;
   font-weight: 500;
   white-space: nowrap;
@@ -1172,7 +1172,7 @@
   padding: 0.85em 1em 0.9em;
   border-radius: 0.65em;
   background: #fff;
-  box-shadow: 0 0 0 1px rgba(26, 22, 20, 0.07);
+  box-shadow: 0 0 0 1px rgba(17, 17, 19, 0.07);
   min-width: 0;
   transition: box-shadow 0.35s;
 }
@@ -1185,11 +1185,11 @@
 /* The widget whose chart type is being changed. */
 .v-tile.is-editing {
   box-shadow:
-    0 0 0 1.5px #027787,
-    0 0 0 0.35em rgba(2, 119, 135, 0.12);
+    0 0 0 1.5px #2260f8,
+    0 0 0 0.35em rgba(34, 96, 248, 0.12);
 }
 .v-tile__k {
-  color: #57534f;
+  color: #535356;
   font-weight: 500;
   font-size: 0.92em;
   white-space: nowrap;
@@ -1201,7 +1201,7 @@
   font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: #1f1b19;
+  color: #1c1c1e;
   font-variant-numeric: tabular-nums;
 }
 .v-delta {
@@ -1209,7 +1209,7 @@
   align-items: center;
   gap: 0.45em;
   font-size: 0.76em;
-  color: #7a7672;
+  color: #76767a;
   white-space: nowrap;
 }
 .v-delta b {
@@ -1230,7 +1230,7 @@
 .v-plot {
   position: relative;
   height: 9.8em;
-  --ink: #027787;
+  --ink: #2260f8;
 }
 .v-plot > * {
   position: absolute;
@@ -1268,12 +1268,12 @@
   align-items: center;
   gap: 0.3em;
   font-size: 0.8em;
-  color: #7a7672;
+  color: #76767a;
   white-space: nowrap;
 }
 .v-plot__cols b {
   font-weight: 500;
-  color: #1f1b19;
+  color: #1c1c1e;
 }
 .v-plot__cols i {
   display: block;
@@ -1286,29 +1286,29 @@
 }
 /* A funnel is the same columns in a ramp, light to dark. */
 [data-kind="funnel"] .v-plot__cols div:nth-child(1) i {
-  background: #a9dbd7;
+  background: #b8d0ff;
 }
 [data-kind="funnel"] .v-plot__cols div:nth-child(2) i {
-  background: #7cc7c2;
+  background: #94b6fd;
 }
 [data-kind="funnel"] .v-plot__cols div:nth-child(3) i {
-  background: #4bb0ae;
+  background: #6b9afe;
 }
 [data-kind="funnel"] .v-plot__cols div:nth-child(4) i {
-  background: #1f9799;
+  background: #447bfd;
 }
 [data-kind="funnel"] .v-plot__cols div:nth-child(5) i {
-  background: #0b7f8a;
+  background: #2a61ed;
 }
 [data-kind="funnel"] .v-plot__cols div:nth-child(6) i {
-  background: #015a71;
+  background: #1741ad;
 }
 .v-plot__path {
   position: absolute;
   inset: 0.4em 0 1.9em;
-  background-image: linear-gradient(to bottom, rgba(26, 22, 20, 0.07) 1px, transparent 1px);
+  background-image: linear-gradient(to bottom, rgba(17, 17, 19, 0.07) 1px, transparent 1px);
   background-size: 100% 33.34%;
-  border-block-end: 1px solid rgba(26, 22, 20, 0.14);
+  border-block-end: 1px solid rgba(17, 17, 19, 0.14);
 }
 .v-plot__path svg {
   position: absolute;
@@ -1326,7 +1326,7 @@
   vector-effect: non-scaling-stroke;
 }
 .v-plot__path polygon {
-  fill: rgba(2, 119, 135, 0.16);
+  fill: rgba(34, 96, 248, 0.16);
   opacity: 0;
   transition: opacity 0.45s ease;
 }
@@ -1352,7 +1352,7 @@
   /* The plot is drawn left to right in both languages, months included. */
   direction: ltr;
   font-size: 0.8em;
-  color: #7a7672;
+  color: #76767a;
   text-align: center;
   white-space: nowrap;
 }
@@ -1377,15 +1377,15 @@
 }
 .v-plot__pie circle:nth-child(1),
 .v-plot__pie li:nth-child(1) {
-  --c: #015a71;
+  --c: #1741ad;
 }
 .v-plot__pie circle:nth-child(2),
 .v-plot__pie li:nth-child(2) {
-  --c: #0b8f95;
+  --c: #3971fa;
 }
 .v-plot__pie circle:nth-child(3),
 .v-plot__pie li:nth-child(3) {
-  --c: #6bc0bb;
+  --c: #86adff;
 }
 .v-plot__pie circle:nth-child(4),
 .v-plot__pie li:nth-child(4) {
@@ -1404,7 +1404,7 @@
   grid-template-columns: repeat(2, auto);
   gap: 0.4em 1.5em;
   font-size: 0.82em;
-  color: #57534f;
+  color: #535356;
   white-space: nowrap;
 }
 .v-plot__pie li {
@@ -1423,7 +1423,7 @@
   margin-inline-start: auto;
   padding-inline-start: 0.7em;
   font-weight: 500;
-  color: #1f1b19;
+  color: #1c1c1e;
 }
 .v-plot__kpi {
   display: grid;
@@ -1436,7 +1436,7 @@
   font-weight: 400;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: #1f1b19;
+  color: #1c1c1e;
 }
 .v-plot__kpi .v-delta {
   font-size: 0.86em;
@@ -1453,7 +1453,7 @@
   gap: 1em;
   padding: 0.16em 0.6em;
   font-size: 0.86em;
-  color: #1f1b19;
+  color: #1c1c1e;
   white-space: nowrap;
 }
 .v-plot__list i {
@@ -1463,7 +1463,7 @@
   width: calc(var(--w) * 100%);
   border-radius: 0.3em;
   border-inline-start: 2px solid var(--ink);
-  background: rgba(2, 119, 135, 0.13);
+  background: rgba(34, 96, 248, 0.13);
   transform-origin: left;
 }
 [dir="rtl"] .v-plot__list i {
@@ -1478,7 +1478,7 @@
 .v-plot__list b,
 .v-bars b {
   font-weight: 500;
-  color: #57534f;
+  color: #535356;
 }
 .v-plot__table {
   display: grid;
@@ -1490,15 +1490,15 @@
   justify-content: space-between;
   gap: 1em;
   padding: 0.19em 0.5em;
-  border-block-end: 1px solid rgba(26, 22, 20, 0.07);
-  color: #2a2623;
+  border-block-end: 1px solid rgba(17, 17, 19, 0.07);
+  color: #272729;
   white-space: nowrap;
 }
 .v-plot__table div:first-child {
   border-radius: 0.3em;
   border: 0;
-  background: rgba(26, 22, 20, 0.045);
-  color: #7a7672;
+  background: rgba(17, 17, 19, 0.045);
+  color: #76767a;
   font-size: 0.92em;
 }
 .v-plot__table div:last-child {
@@ -1547,9 +1547,9 @@
   padding: 0.6em 0.2em 0.5em;
   border-radius: 0.55em;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(26, 22, 20, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.09);
   font-size: 0.76em;
-  color: #57534f;
+  color: #535356;
   white-space: nowrap;
   transition:
     background-color 0.25s,
@@ -1563,9 +1563,9 @@
   stroke-width: 1.7;
 }
 .v-viz__grid .is-on {
-  background: #e7f3f2;
-  box-shadow: inset 0 0 0 1.5px #027787;
-  color: #015a71;
+  background: #e9f0fe;
+  box-shadow: inset 0 0 0 1.5px #2260f8;
+  color: #1741ad;
   font-weight: 500;
 }
 
@@ -1598,18 +1598,18 @@
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.15;
-  color: #1f1b19;
+  color: #1c1c1e;
 }
 .v-hello span {
-  color: #6f6b67;
+  color: #6b6b6f;
 }
 .v-ask {
   justify-self: end;
   max-width: 86%;
   padding: 0.6em 0.9em;
   border-radius: 0.9em 0.9em 0.25em 0.9em;
-  background: #1f1b19;
-  color: #f4f3ee;
+  background: #1c1c1e;
+  color: #f3f3f4;
 }
 [dir="rtl"] .v-ask {
   border-radius: 0.9em 0.9em 0.9em 0.25em;
@@ -1625,7 +1625,7 @@
   gap: 0.4em;
   font-size: 0.78em;
   font-weight: 500;
-  color: #7a7672;
+  color: #76767a;
 }
 .v-reply__by svg {
   width: 1.1em;
@@ -1633,7 +1633,7 @@
   color: #b8862c;
 }
 .v-reply__text {
-  color: #2a2623;
+  color: #272729;
 }
 /* While it looks things up: the name of the tool, with a light passing over it. */
 @keyframes v-shimmer {
@@ -1645,7 +1645,7 @@
   }
 }
 .v-reply__think {
-  background: linear-gradient(100deg, #8a8682 30%, #1f1b19 50%, #8a8682 70%) 0 0 / 200% 100%;
+  background: linear-gradient(100deg, #86868a 30%, #1c1c1e 50%, #86868a 70%) 0 0 / 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1658,15 +1658,15 @@
   height: 1.9em;
   padding-inline: 0.6em;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgba(26, 22, 20, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.12);
   font-size: 0.8em;
-  color: #57534f;
+  color: #535356;
   white-space: nowrap;
 }
 .v-reply__src svg {
   width: 1em;
   height: 1em;
-  color: #7a7672;
+  color: #76767a;
 }
 .v-composer {
   display: flex;
@@ -1678,8 +1678,8 @@
   border-radius: 0.8em;
   background: #fff;
   box-shadow:
-    inset 0 0 0 1px rgba(26, 22, 20, 0.12),
-    0 1px 2px rgba(26, 22, 20, 0.05);
+    inset 0 0 0 1px rgba(17, 17, 19, 0.12),
+    0 1px 2px rgba(17, 17, 19, 0.05);
 }
 .v-composer__in {
   flex: 1;
@@ -1687,10 +1687,10 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #1f1b19;
+  color: #1c1c1e;
 }
 .v-composer__in.is-empty {
-  color: #8a8682;
+  color: #86868a;
 }
 .v-composer__send {
   display: grid;
@@ -1699,7 +1699,7 @@
   height: 2.15em;
   flex: none;
   border-radius: 50%;
-  background: rgba(26, 22, 20, 0.1);
+  background: rgba(17, 17, 19, 0.1);
   color: #fff;
   transition:
     background-color 0.25s,
@@ -1711,14 +1711,14 @@
   stroke-width: 2.4;
 }
 .v-composer__send.is-ready {
-  background: #1f1b19;
+  background: #1c1c1e;
 }
 .v-composer__send.is-down {
   transform: scale(0.86);
 }
 .v-chat__foot {
   padding: 0.6em 1.15em 0.8em;
-  color: #8a8682;
+  color: #86868a;
   font-size: 0.8em;
   text-align: center;
 }
@@ -1748,7 +1748,7 @@
   display: grid;
   gap: 0.1em;
   padding-block: 0.6em;
-  border-block-end: 1px solid rgba(26, 22, 20, 0.07);
+  border-block-end: 1px solid rgba(17, 17, 19, 0.07);
 }
 .v-behind__deal:last-child {
   border: 0;
@@ -1774,7 +1774,7 @@
   gap: 0.45em;
   padding: 0.85em 0.95em 0;
   font-size: 0.78em;
-  color: #8a8682;
+  color: #86868a;
   white-space: nowrap;
 }
 .v-steps li {
@@ -1789,7 +1789,7 @@
   width: 0.9em;
   height: 1px;
   flex: none;
-  background: rgba(26, 22, 20, 0.2);
+  background: rgba(17, 17, 19, 0.2);
 }
 .v-steps i {
   display: grid;
@@ -1798,7 +1798,7 @@
   height: 1.6em;
   flex: none;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(26, 22, 20, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.2);
   font-style: normal;
   font-size: 0.92em;
   transition:
@@ -1813,18 +1813,18 @@
   stroke-width: 3;
 }
 .v-steps .is-on {
-  color: #1f1b19;
+  color: #1c1c1e;
   font-weight: 500;
 }
 .v-steps .is-on i {
-  background: #1f1b19;
+  background: #1c1c1e;
   box-shadow: none;
   color: #fff;
 }
 .v-steps .is-done i {
-  background: #d9eeec;
+  background: #dfe9fe;
   box-shadow: none;
-  color: #027787;
+  color: #2260f8;
 }
 .v-steps .is-done i svg {
   display: block;
@@ -1849,9 +1849,9 @@
   margin: 0.85em;
   padding: 3.4em 1em;
   border-radius: 0.7em;
-  border: 1.5px dashed rgba(26, 22, 20, 0.22);
-  background: rgba(26, 22, 20, 0.025);
-  color: #6f6b67;
+  border: 1.5px dashed rgba(17, 17, 19, 0.22);
+  background: rgba(17, 17, 19, 0.025);
+  color: #6b6b6f;
   transition:
     border-color 0.3s,
     background-color 0.3s;
@@ -1859,12 +1859,12 @@
 .v-drop svg {
   width: 2.2em;
   height: 2.2em;
-  color: #8a8682;
+  color: #86868a;
   stroke-width: 1.5;
 }
 .v-drop.is-over {
-  border-color: rgba(2, 119, 135, 0.6);
-  background: rgba(2, 119, 135, 0.06);
+  border-color: rgba(34, 96, 248, 0.6);
+  background: rgba(34, 96, 248, 0.06);
 }
 .v-import__note {
   display: flex;
@@ -1873,8 +1873,8 @@
   margin: 0.85em 0.85em 0;
   padding: 0.7em 0.85em;
   border-radius: 0.6em;
-  background: #d9eeec;
-  color: #025f6b;
+  background: #dfe9fe;
+  color: #1a4fd6;
 }
 .v-import__note b {
   font-weight: 600;
@@ -1894,7 +1894,7 @@
   gap: 0.9em;
   align-items: center;
   padding-block: 0.52em;
-  border-block-end: 1px solid rgba(26, 22, 20, 0.07);
+  border-block-end: 1px solid rgba(17, 17, 19, 0.07);
   white-space: nowrap;
 }
 .v-map__row:last-child {
@@ -1903,7 +1903,7 @@
 .v-map__row > svg {
   width: 1.05em;
   height: 1.05em;
-  color: #a39f9a;
+  color: #9f9fa3;
 }
 .v-map__row .g-tag {
   justify-self: start;
@@ -1930,8 +1930,8 @@
   stroke-width: 3;
 }
 .v-map__ok--default {
-  background: rgba(26, 22, 20, 0.07);
-  color: #6f6b67;
+  background: rgba(17, 17, 19, 0.07);
+  color: #6b6b6f;
 }
 .v-done {
   display: grid;
@@ -1943,14 +1943,14 @@
 .v-done > svg {
   width: 3.4em;
   height: 3.4em;
-  color: #027787;
+  color: #2260f8;
   stroke-width: 1.5;
 }
 .v-done > b {
   font-size: 1.3em;
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: #1f1b19;
+  color: #1c1c1e;
 }
 .v-done__btns {
   display: flex;
@@ -2005,7 +2005,7 @@
   height: 2.9em;
   padding-inline: 1em;
   border-block-end: 1px solid rgba(255, 255, 255, 0.08);
-  color: #8f8c87;
+  color: #8c8c8f;
 }
 .term__bar i {
   width: 0.72em;
@@ -2031,11 +2031,11 @@
   overflow: hidden;
 }
 .term__body .p {
-  color: #6f6c68;
+  color: #6c6c6f;
   user-select: none;
 }
 .term__body .c {
-  color: #8f8c87;
+  color: #8c8c8f;
 }
 .term__body .o {
   color: #9dbfa2;
@@ -2046,7 +2046,7 @@
   width: 0.55em;
   height: 1.1em;
   margin-inline-start: 0.1em;
-  background: #e6e4de;
+  background: #e4e4e5;
 }
 
 /* ---- Illustration: languages --------------------------------------------- */
@@ -2072,10 +2072,10 @@
 /* What the scene shows in the still's place: one small app window whose
    language and theme switches work. */
 .v-app {
-  --a-ink: #1f1b19;
-  --a-dim: #6f6b67;
-  --a-line: rgba(26, 22, 20, 0.08);
-  --a-fill: rgba(26, 22, 20, 0.05);
+  --a-ink: #1c1c1e;
+  --a-dim: #6b6b6f;
+  --a-line: rgba(17, 17, 19, 0.08);
+  --a-fill: rgba(17, 17, 19, 0.05);
   --a-card: #fff;
   inset: 50% 7% auto;
   transform: translateY(-50%);
@@ -2088,12 +2088,12 @@
     box-shadow 0.5s;
 }
 .v-app.is-dark {
-  --a-ink: #f1efea;
-  --a-dim: #aba8a2;
-  --a-line: rgba(250, 251, 247, 0.1);
-  --a-fill: rgba(250, 251, 247, 0.06);
-  --a-card: #2a2623;
-  background: rgba(27, 24, 22, 0.94);
+  --a-ink: #efeff0;
+  --a-dim: #a8a8ab;
+  --a-line: rgba(250, 250, 252, 0.1);
+  --a-fill: rgba(250, 250, 252, 0.06);
+  --a-card: #272729;
+  background: rgba(24, 24, 27, 0.94);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.09),
     0 1.5em 2.8em -1.4em rgba(0, 0, 0, 0.7);
@@ -2197,7 +2197,7 @@
   background: var(--a-card);
   box-shadow:
     0 0 0 1px var(--a-line),
-    0 1px 2px rgba(26, 22, 20, 0.06);
+    0 1px 2px rgba(17, 17, 19, 0.06);
   transition:
     background-color 0.5s,
     box-shadow 0.5s;
@@ -2224,11 +2224,11 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .frame.is-live [data-tab]:not(.is-on):hover {
-    color: #1f1b19;
+    color: #1c1c1e;
   }
   .frame.is-live .v-viz__grid span:not(.is-on):hover {
-    box-shadow: inset 0 0 0 1px rgba(26, 22, 20, 0.28);
-    color: #1f1b19;
+    box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.28);
+    color: #1c1c1e;
   }
   .frame.is-live .v-app__sw:hover {
     background: var(--a-fill);

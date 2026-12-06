@@ -326,7 +326,7 @@ export function AppWindow({ c }: { c: Content }) {
                     <span>{a.forecast.total}</span>
                     <b className="ltr">{money(total)}</b>
                   </div>
-                  <div className="tile tile--teal">
+                  <div className="tile tile--blue">
                     <span>{a.forecast.weighted}</span>
                     <b className="ltr" data-weighted={Math.round(weighted)}>
                       {money(weighted)}
@@ -347,7 +347,7 @@ export function AppWindow({ c }: { c: Content }) {
                           <div className="chart__pair">
                             <i className="bar" style={{ "--h": (m.total / AXIS_MAX).toFixed(4) } as CSSProperties} />
                             <i
-                              className="bar bar--teal"
+                              className="bar bar--blue"
                               data-wbar={i}
                               style={{ "--h": (m.weighted / AXIS_MAX).toFixed(4) } as CSSProperties}
                             />
@@ -363,7 +363,7 @@ export function AppWindow({ c }: { c: Content }) {
                       {a.forecast.legend[0]}
                     </span>
                     <span>
-                      <i className="swatch swatch--teal" />
+                      <i className="swatch swatch--blue" />
                       {a.forecast.legend[1]}
                     </span>
                   </div>

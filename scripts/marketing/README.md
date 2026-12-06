@@ -20,7 +20,7 @@ npm init -y && npm install playwright-core
 node /path/to/repo/scripts/marketing/share-images.mjs http://localhost:3210
 
 node /path/to/repo/scripts/marketing/backdrops.mjs ./backdrops
-cwebp -q 78 -m 6 backdrops/copper.png -o /path/to/repo/artifacts/web/src/marketing/art/copper.webp
+cwebp -q 78 -m 6 backdrops/blue.png -o /path/to/repo/artifacts/web/src/marketing/art/blue.webp
 ```
 
 The browser is one Playwright has already cached on the machine; set

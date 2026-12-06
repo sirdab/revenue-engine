@@ -29,7 +29,7 @@ const card = (locale) => `
   .nav__row { width: 1072px !important; }
   .nav__tile { background: none !important; box-shadow: none !important; backdrop-filter: none !important; padding: 0 !important; height: auto !important; }
   .nav__brand { font-size: 25px !important; gap: 14px !important; padding: 0 !important; }
-  .nav__mark { width: 40px !important; height: 40px !important; border-radius: 10px !important; }
+  .nav__mark { width: 40px !important; height: 40px !important; }
   .hero { padding: 132px 0 0 !important; height: 630px !important; }
   .hero__copy { width: 1072px !important; justify-items: start !important; text-align: start !important; }
   .hero__copy .display { font-size: ${locale === "ar" ? 84 : 80}px !important; max-width: none !important; }

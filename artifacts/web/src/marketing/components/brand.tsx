@@ -1,15 +1,26 @@
-// The marks that are not in the icon set. The Sirdab tile is a trademark
+// The marks that are not in the icon set. The Sirdab symbol is a trademark
 // (TRADEMARKS.md): a fork that is distributed or hosted replaces it here.
 
-/** The Sirdab tile, drawn inline so it paints with the first byte of HTML. */
-export function BrandMark({ className }: { className?: string }) {
+const SIRDAB_SYMBOL =
+  "M330.04,88.118L182.961,3.205c-7.401-4.274-16.52-4.274-23.921,0L11.958,88.127C4.559,92.399,0,100.294,0,108.838v169.845c0,8.543,4.558,16.438,11.956,20.71l147.075,84.913c7.4,4.273,16.518,4.274,23.918.001l147.095-84.924c7.398-4.273,11.955-12.167,11.955-20.71v-25.685l-34.2-19.741-.02.01.016,32.573c.002,4.275-2.278,8.225-5.98,10.362l-124.847,72.077c-3.7,2.136-8.259,2.136-11.959,0l-28.221-16.298,124.854-72.078c7.398-4.273,11.955-12.167,11.955-20.71v-25.685l-34.2-19.741v32.588c0,4.272-2.279,8.219-5.978,10.356l-124.844,72.079c-3.699,2.135-8.257,2.135-11.956,0l-28.222-16.29,124.842-72.079c7.4-4.272,11.958-12.168,11.958-20.712v-25.683l-34.14-19.711v32.575c0,4.279-2.286,8.231-5.995,10.365l-130.865,75.494-.03.02.029-151.059c0-4.286,2.288-8.247,6-10.39l124.801-72.055c3.713-2.144,8.287-2.144,12,0l124.781,72.064c3.712,2.144,5.999,6.105,5.999,10.392v72.036l.02.01,34.2,19.741v-104.665c0-8.545-4.559-16.441-11.96-20.713Z";
+
+/**
+ * The Sirdab symbol, drawn inline so it paints with the first byte of HTML.
+ * As it stands it is the app icon: white on a Sirdab Blue square. `bare` is
+ * the symbol alone, in the text colour, for beside the product name.
+ */
+export function BrandMark({ className, bare = false }: { className?: string; bare?: boolean }) {
+  if (bare) {
+    return (
+      <svg className={className} viewBox="0 0 342 387.511" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d={SIRDAB_SYMBOL} />
+      </svg>
+    );
+  }
   return (
     <svg className={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="7" fill="#03989E" />
-      <g fill="#fff" transform="translate(16 15.75) scale(.8) translate(-16 -15.75)">
-        <path d="M4 9h4v9.5H4zM14 9h4v9.5h-4zM25 9h3v9.5h-3z" />
-        <path d="M4 18.5h24v2l-3 2H4z" />
-      </g>
+      <rect width="32" height="32" fill="#2260F8" />
+      <path fill="#fff" transform="translate(8.28 7.25) scale(.04516)" d={SIRDAB_SYMBOL} />
     </svg>
   );
 }

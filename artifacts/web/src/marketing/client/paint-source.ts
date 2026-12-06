@@ -44,45 +44,45 @@ export interface Variant {
 export const STILL = { width: 1320, height: 920 };
 
 export const VARIANTS: Record<string, Variant> = {
-  copper: {
+  orange: {
     seed: 3,
     zoom: 0.85,
     warp: 1.05,
     range: [0.405, 0.769],
     scale: 0.45,
-    stops: [[0, "#f3e2cf"], [0.22, "#ecc9a8"], [0.42, "#dfa273"], [0.6, "#c98457"], [0.78, "#9a6444"], [1, "#6d4531"]],
+    stops: [[0, "#ffeae2"], [0.22, "#ffcabd"], [0.42, "#fea68d"], [0.6, "#fd6944"], [0.78, "#df6137"], [1, "#a8431f"]],
   },
-  greige: {
+  slate: {
     seed: 9,
     zoom: 0.8,
     warp: 1.1,
     range: [0.33, 0.79],
     scale: 0.45,
-    stops: [[0, "#e6ded2"], [0.22, "#cdbfaf"], [0.42, "#a99a8a"], [0.6, "#857769"], [0.78, "#5a4f47"], [1, "#35302c"]],
+    stops: [[0, "#e2e2e5"], [0.22, "#c4c4c9"], [0.42, "#9a9aa0"], [0.6, "#6b6b70"], [0.78, "#3a3a3f"], [1, "#161618"]],
   },
-  mauve: {
+  sky: {
     seed: 17,
     zoom: 0.85,
     warp: 1.1,
     range: [0.283, 0.76],
     scale: 0.45,
-    stops: [[0, "#dcd0d8"], [0.22, "#c2b0c0"], [0.42, "#a28ba0"], [0.6, "#806a84"], [0.78, "#5f4a66"], [1, "#412f47"]],
+    stops: [[0, "#f0f5ff"], [0.22, "#dce7ff"], [0.42, "#bcd0ff"], [0.6, "#8fb0ff"], [0.78, "#5a8fff"], [1, "#2260f8"]],
   },
-  teal: {
+  blue: {
     seed: 29,
     zoom: 0.8,
     warp: 1.1,
     range: [0.135, 0.845],
     scale: 0.45,
-    stops: [[0, "#e6efe6"], [0.2, "#c5ddd3"], [0.4, "#8dbcb1"], [0.58, "#4f958f"], [0.78, "#236a70"], [1, "#143f49"]],
+    stops: [[0, "#bcd0ff"], [0.2, "#8fb0ff"], [0.4, "#5a8fff"], [0.58, "#2260f8"], [0.78, "#1741ad"], [1, "#103662"]],
   },
-  sand: {
+  mist: {
     seed: 41,
     zoom: 0.8,
     warp: 1.0,
     range: [0.19, 0.7],
     scale: 0.45,
-    stops: [[0, "#f4ecdf"], [0.25, "#e9d9bf"], [0.45, "#d8bd92"], [0.62, "#c2a071"], [0.8, "#9d7f58"], [1, "#74603f"]],
+    stops: [[0, "#f7f7f9"], [0.25, "#e9e9ec"], [0.45, "#dadadd"], [0.62, "#c2c2c8"], [0.8, "#a3a3aa"], [1, "#7f7f87"]],
   },
   dusk: {
     seed: 57,
@@ -91,7 +91,7 @@ export const VARIANTS: Record<string, Variant> = {
     range: [0.281, 0.738],
     scale: 0.4,
     vertical: true,
-    stops: [[0, "#141a2c"], [0.3, "#1f2942"], [0.5, "#3a3f5c"], [0.66, "#7d4f52"], [0.82, "#c46f47"], [1, "#eab07c"]],
+    stops: [[0, "#0b0b0d"], [0.3, "#0e1630"], [0.5, "#103662"], [0.66, "#1741ad"], [0.82, "#2260f8"], [1, "#8fb0ff"]],
   },
   // The light the hero's product window sits in. It has no still: the page
   // draws it with gradients until this arrives.
@@ -103,7 +103,7 @@ export const VARIANTS: Record<string, Variant> = {
     scale: 0.28,
     aura: true,
     speed: 1.5,
-    stops: [[0, "#f4d3ae"], [0.22, "#ecae80"], [0.44, "#dc8d5f"], [0.64, "#c8898f"], [0.82, "#9c84ae"], [1, "#6fa9aa"]],
+    stops: [[0, "#e8efff"], [0.22, "#c6d7ff"], [0.44, "#8fb0ff"], [0.64, "#5a8fff"], [0.82, "#2260f8"], [1, "#0673f0"]],
   },
 };
 

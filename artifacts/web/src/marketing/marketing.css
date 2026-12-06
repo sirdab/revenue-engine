@@ -3,9 +3,10 @@
 
    Self-contained on purpose: no Tailwind, no Sirdab One, none of the app's
    styles. These pages ship this one stylesheet, so its tokens are its own.
-   The look is paper and ink: a warm off-white page, serif headlines, sans
-   body, dashed hairlines, and product illustrations sitting on marbled
-   backdrops. Sirdab teal is the one brand accent.
+   The look is paper and ink in Sirdab's brand: a cool off-white page, light
+   Albert Sans headlines, dashed hairlines, and product illustrations sitting
+   on marbled backdrops. Sirdab Blue is the one brand accent; Signal Orange
+   is kept to a marker dot and one backdrop.
 
    Layout uses logical properties throughout, so the Arabic pages mirror with
    no second set of rules; what Arabic needs differently is at the end.
@@ -15,8 +16,8 @@
    See fonts/README.md. The Arabic faces carry an Arabic unicode-range, so an
    English page never fetches them. */
 @font-face {
-  font-family: "Geist";
-  src: url("./fonts/geist-latin-wght-normal.woff2") format("woff2");
+  font-family: "Albert Sans";
+  src: url("./fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -34,38 +35,20 @@
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Almarai comes in 300, 400, 700 and 800 only. Regular answers for 500 too. */
 @font-face {
-  font-family: "EB Garamond";
-  src: url("./fonts/eb-garamond-latin-wght-normal.woff2") format("woff2");
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("./fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Almarai";
+  src: url("./fonts/almarai-arabic-400-normal.woff2") format("woff2");
+  font-weight: 400 500;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E,
     U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
 }
+/* The bold cut sets the Arabic headlines, and answers for 600 too. */
 @font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("./fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E,
-    U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
-}
-/* The semibold cut sets the Arabic headlines, and answers for 700 too. */
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("./fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+  font-family: "Almarai";
+  src: url("./fonts/almarai-arabic-700-normal.woff2") format("woff2");
   font-weight: 600 700;
   font-style: normal;
   font-display: swap;
@@ -75,60 +58,61 @@
 
 /* ---- Tokens ------------------------------------------------------------- */
 :root {
-  --paper: #f5f6f1;
-  --paper-2: #eeefe9;
-  --paper-3: #e5e6df;
+  --paper: #f5f5f7;
+  --paper-2: #eeeef0;
+  --paper-3: #e5e5e6;
   --raised: #ffffff;
 
-  --ink: #1a1614;
-  --ink-2: #3a3532;
-  --ink-3: #56524e;
-  --muted: #686663;
+  --ink: #111113;
+  --ink-2: #363639;
+  --ink-3: #525255;
+  --muted: #666669;
   /* The quietest tone small text may use: 4.6:1 on paper. */
-  --faint: #73706c;
+  --faint: #707073;
   /* Lighter still, for large type only (3:1 is the bar there). */
-  --ghost: #85827e;
+  --ghost: #828285;
 
-  --line: rgba(26, 22, 20, 0.11);
-  --line-2: rgba(26, 22, 20, 0.17);
-  --line-3: rgba(26, 22, 20, 0.26);
-  --fill: rgba(26, 22, 20, 0.045);
-  --fill-2: rgba(26, 22, 20, 0.085);
+  --line: rgba(17, 17, 19, 0.11);
+  --line-2: rgba(17, 17, 19, 0.17);
+  --line-3: rgba(17, 17, 19, 0.26);
+  --fill: rgba(17, 17, 19, 0.045);
+  --fill-2: rgba(17, 17, 19, 0.085);
 
-  /* Sirdab teal, the brand accent. */
-  --teal: #027787;
-  --teal-deep: #015a71;
-  --teal-bright: #03989e;
-  --teal-soft: #34c4be;
-  --teal-tint: #e2efed;
+  /* Sirdab Blue, the brand accent, and Signal Orange, its marker dot. */
+  --brand: #2260f8;
+  --brand-deep: #1741ad;
+  --brand-bright: #2260f8;
+  --brand-soft: #5a8fff;
+  --brand-tint: #e3ecff;
+  --signal: #fd6944;
 
   --copper: #c2622a;
   --copper-deep: #a04a14;
   --copper-tint: #f3e6da;
   --sage: #6d8352;
   --sage-deep: #53683a;
-  --sage-tint: #e7ebe1;
+  --sage-tint: #e9e9ea;
   --gold: #b8862c;
   --rose: #b0452f;
   --mauve: #6a4a74;
 
   /* The dark surfaces: the hero window, the open-source band, the footer. */
-  --night: #1a1614;
-  --night-2: #221e1c;
-  --night-3: #2a2623;
-  --night-4: #34302c;
-  --night-ink: #f4f3ee;
-  --night-2-ink: #cfcdc7;
-  --night-muted: #a5a29d;
-  --night-faint: #8f8c88;
-  --night-line: rgba(250, 251, 247, 0.1);
-  --night-line-2: rgba(250, 251, 247, 0.17);
-  --night-fill: rgba(250, 251, 247, 0.055);
+  --night: #111113;
+  --night-2: #1f1f21;
+  --night-3: #272729;
+  --night-4: #303033;
+  --night-ink: #f3f3f4;
+  --night-2-ink: #cdcdd0;
+  --night-muted: #a2a2a5;
+  --night-faint: #8c8c8f;
+  --night-line: rgba(250, 250, 252, 0.1);
+  --night-line-2: rgba(250, 250, 252, 0.17);
+  --night-fill: rgba(250, 250, 252, 0.055);
 
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "EB Garamond", "Iowan Old Style", "Palatino Linotype",
-    Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: "Albert Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Headlines are the same face, set light. */
+  --font-display: var(--font-sans);
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", monospace;
 
@@ -202,12 +186,12 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
   border-radius: 0.35rem;
 }
 ::selection {
-  background: rgba(3, 152, 158, 0.22);
+  background: rgba(34, 96, 248, 0.22);
 }
 .skip {
   position: fixed;
@@ -228,7 +212,7 @@ button {
 /* ---- Type ---------------------------------------------------------------- */
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
   line-height: 1.03;
   letter-spacing: -0.03em;
@@ -263,7 +247,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--brand);
 }
 .eyebrow__n {
   color: var(--faint);
@@ -371,11 +355,11 @@ kbd {
   color: var(--paper);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 1px 2px rgba(26, 22, 20, 0.35),
-    0 6px 16px -6px rgba(26, 22, 20, 0.45);
+    0 1px 2px rgba(17, 17, 19, 0.35),
+    0 6px 16px -6px rgba(17, 17, 19, 0.45);
 }
 .btn--ink:hover {
-  background: #2e2926;
+  background: #2a2a2d;
 }
 .btn--paper {
   background: var(--paper);
@@ -406,7 +390,7 @@ kbd {
   box-shadow: inset 0 0 0 1px var(--night-line-2);
 }
 .btn--night:hover {
-  background: rgba(250, 251, 247, 0.11);
+  background: rgba(250, 250, 252, 0.11);
 }
 .btn--sm {
   height: 2.6rem;
@@ -428,7 +412,7 @@ kbd {
   box-shadow:
     inset 0 0 0 1px var(--line-2),
     inset 0 1px 0 #fff,
-    0 1px 2px rgba(26, 22, 20, 0.04);
+    0 1px 2px rgba(17, 17, 19, 0.04);
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--ink-3);
@@ -449,8 +433,8 @@ a.chip:hover {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--teal-bright);
-  box-shadow: 0 0 0 0.2rem rgba(3, 152, 158, 0.16);
+  background: var(--signal);
+  box-shadow: 0 0 0 0.2rem rgba(253, 105, 68, 0.18);
 }
 
 /* ---- Navigation ---------------------------------------------------------- */
@@ -477,14 +461,14 @@ a.chip:hover {
   height: var(--nav-h);
   padding-inline: 0.45rem;
   border-radius: 0.95rem;
-  background: rgba(245, 246, 241, 0.74);
+  background: rgba(245, 245, 247, 0.74);
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
   backdrop-filter: blur(14px) saturate(1.6);
   box-shadow:
     inset 0 0 0 1px var(--line),
     inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 1px 2px rgba(26, 22, 20, 0.05),
-    0 10px 28px -14px rgba(26, 22, 20, 0.22);
+    0 1px 2px rgba(17, 17, 19, 0.05),
+    0 10px 28px -14px rgba(17, 17, 19, 0.22);
   transition:
     background-color 0.3s,
     box-shadow 0.3s;
@@ -503,7 +487,8 @@ a.chip:hover {
   width: 1.75rem;
   height: 1.75rem;
   flex: none;
-  border-radius: 0.45rem;
+  color: var(--brand);
+  transition: color 0.3s;
 }
 .nav__actions {
   gap: 0.35rem;
@@ -571,12 +556,12 @@ a.chip:hover {
   margin: 0.5rem auto 0;
   padding: 0.5rem;
   border-radius: 0.95rem;
-  background: rgba(245, 246, 241, 0.94);
+  background: rgba(245, 245, 247, 0.94);
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
   backdrop-filter: blur(16px) saturate(1.6);
   box-shadow:
     inset 0 0 0 1px var(--line),
-    0 20px 40px -18px rgba(26, 22, 20, 0.35);
+    0 20px 40px -18px rgba(17, 17, 19, 0.35);
   display: grid;
   gap: 0.15rem;
 }
@@ -591,7 +576,7 @@ a.chip:hover {
 
 /* Over a dark section the tiles turn dark with it (client.ts toggles this). */
 .nav--dark .nav__tile {
-  background: rgba(32, 28, 26, 0.72);
+  background: rgba(29, 29, 31, 0.72);
   box-shadow:
     inset 0 0 0 1px var(--night-line),
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
@@ -600,6 +585,10 @@ a.chip:hover {
 .nav--dark .nav__brand,
 .nav--dark .nav__toggle {
   color: var(--night-ink);
+}
+/* The symbol is blue on light and white on dark, never another colour. */
+.nav--dark .nav__mark {
+  color: #fff;
 }
 .nav--dark .nav__link {
   color: var(--night-muted);
@@ -669,7 +658,7 @@ a.chip:hover {
 .hero__note svg {
   width: 0.9rem;
   height: 0.9rem;
-  color: var(--teal);
+  color: var(--brand);
 }
 /* The warm light the product window sits in. Gradients to begin with: no
    image, no filter, nothing to wait for. client/paint.ts then lays moving
@@ -689,10 +678,10 @@ a.chip:hover {
 }
 .hero__glow::before {
   background:
-    radial-gradient(46% 52% at 20% 58%, rgba(214, 138, 86, 0.5), transparent 72%),
-    radial-gradient(40% 46% at 82% 50%, rgba(138, 106, 150, 0.42), transparent 72%),
-    radial-gradient(44% 40% at 56% 86%, rgba(3, 152, 158, 0.26), transparent 74%),
-    radial-gradient(70% 62% at 50% 46%, rgba(240, 208, 176, 0.72), transparent 74%);
+    radial-gradient(46% 52% at 20% 58%, rgba(143, 176, 255, 0.55), transparent 72%),
+    radial-gradient(40% 46% at 82% 50%, rgba(34, 96, 248, 0.4), transparent 72%),
+    radial-gradient(44% 40% at 56% 86%, rgba(6, 115, 240, 0.3), transparent 74%),
+    radial-gradient(70% 62% at 50% 46%, rgba(220, 231, 255, 0.8), transparent 74%);
   transition: opacity 1.6s ease;
 }
 .hero__glow.is-painted::before {
@@ -717,17 +706,17 @@ a.chip:hover {
   position: relative;
   font-size: clamp(9.5px, 1.04cqw, 13.4px);
   line-height: 1.35;
-  color: #eceae5;
-  --a-bg: #1b1816;
-  --a-side: #181513;
-  --a-card: #26221f;
-  --a-card-2: #2e2a26;
-  --a-line: rgba(250, 251, 247, 0.085);
-  --a-line-2: rgba(250, 251, 247, 0.15);
-  --a-fill: rgba(250, 251, 247, 0.055);
-  --a-muted: #aba8a2;
-  --a-faint: #908d89;
-  --a-teal: #3cc7c0;
+  color: #eaeaeb;
+  --a-bg: #18181b;
+  --a-side: #151518;
+  --a-card: #232325;
+  --a-card-2: #2a2a2d;
+  --a-line: rgba(250, 250, 252, 0.085);
+  --a-line-2: rgba(250, 250, 252, 0.15);
+  --a-fill: rgba(250, 250, 252, 0.055);
+  --a-muted: #a8a8ab;
+  --a-faint: #8d8d90;
+  --a-brand: #5a8fff;
 }
 .app__window {
   display: grid;
@@ -736,11 +725,11 @@ a.chip:hover {
   border-radius: 1.15em;
   background: var(--a-bg);
   box-shadow:
-    0 0 0 1px rgba(26, 22, 20, 0.75),
+    0 0 0 1px rgba(17, 17, 19, 0.75),
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     0 -1px 0 1px rgba(255, 255, 255, 0.04),
-    0 3.5em 7em -2.5em rgba(60, 34, 14, 0.7),
-    0 1.2em 2.6em -1.2em rgba(26, 22, 20, 0.55);
+    0 3.5em 7em -2.5em rgba(12, 22, 60, 0.7),
+    0 1.2em 2.6em -1.2em rgba(17, 17, 19, 0.55);
   overflow: hidden;
 }
 .app__side {
@@ -800,7 +789,7 @@ a.chip:hover {
 }
 .app__item--on {
   background: var(--a-fill);
-  color: #f4f3ee;
+  color: #f3f3f4;
   font-weight: 500;
 }
 .app__item > span:not(.app__beta) {
@@ -869,8 +858,8 @@ a.chip:hover {
   width: 2.45em;
   height: 2.45em;
   border-radius: 50%;
-  background: #f4f3ee;
-  color: #1a1614;
+  background: #f3f3f4;
+  color: #111113;
   font-size: 0.86em;
   font-weight: 600;
 }
@@ -889,7 +878,7 @@ a.chip:hover {
   color: var(--a-muted);
 }
 .app__count b {
-  color: #eceae5;
+  color: #eaeaeb;
   font-weight: 600;
 }
 .app__seg {
@@ -915,7 +904,7 @@ a.chip:hover {
 }
 .app__seg .is-on {
   background: var(--a-card-2);
-  color: #f4f3ee;
+  color: #f3f3f4;
   font-weight: 500;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
@@ -929,7 +918,7 @@ a.chip:hover {
   padding-inline: 0.85em;
   border-radius: 0.6em;
   box-shadow: inset 0 0 0 1px var(--a-line-2);
-  color: #dedcd6;
+  color: #dcdcdf;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -939,8 +928,8 @@ a.chip:hover {
   stroke-width: 1.8;
 }
 .app__btn--solid {
-  background: #f4f3ee;
-  color: #1a1614;
+  background: #f3f3f4;
+  color: #111113;
   box-shadow: none;
 }
 .app__bar {
@@ -997,7 +986,7 @@ a.chip:hover {
   color: #5fa364;
 }
 .dot--idle {
-  color: #8d8a85;
+  color: #8a8a8d;
 }
 .board {
   flex: 1;
@@ -1014,8 +1003,8 @@ a.chip:hover {
   margin-block-end: 1.2em;
   padding: 0.75em 0.55em 0;
   border-radius: 0.95em;
-  background: rgba(250, 251, 247, 0.03);
-  box-shadow: inset 0 0 0 1px rgba(250, 251, 247, 0.035);
+  background: rgba(250, 250, 252, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(250, 250, 252, 0.035);
 }
 .board__head {
   display: flex;
@@ -1071,7 +1060,7 @@ a.chip:hover {
 }
 .deal__title {
   font-weight: 500;
-  color: #f1efea;
+  color: #efeff0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1097,7 +1086,7 @@ a.chip:hover {
 }
 .deal__value {
   font-weight: 600;
-  color: #f1efea;
+  color: #efeff0;
 }
 .deal__org {
   flex: 1;
@@ -1120,8 +1109,8 @@ a.chip:hover {
 /* The deal that is open in the drawer. */
 .deal--open {
   box-shadow:
-    inset 0 0 0 1px rgba(60, 199, 192, 0.7),
-    0 0 0 0.25em rgba(60, 199, 192, 0.13);
+    inset 0 0 0 1px rgba(90, 143, 255, 0.7),
+    0 0 0 0.25em rgba(90, 143, 255, 0.13);
 }
 /* The card someone is in the middle of moving. */
 .deal--held {
@@ -1132,7 +1121,7 @@ a.chip:hover {
     inset 0 0 0 1px var(--a-line-2),
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 1.6em 2.6em -0.8em rgba(0, 0, 0, 0.75),
-    0 0 0 0.3em rgba(60, 199, 192, 0.1);
+    0 0 0 0.3em rgba(90, 143, 255, 0.1);
 }
 [dir="rtl"] .deal--held {
   transform: translate(-56%, -88%) rotate(-2.4deg);
@@ -1141,8 +1130,8 @@ a.chip:hover {
   height: 5.6em;
   background: none;
   box-shadow: none;
-  border: 1px dashed rgba(60, 199, 192, 0.5);
-  background: rgba(60, 199, 192, 0.05);
+  border: 1px dashed rgba(90, 143, 255, 0.5);
+  background: rgba(90, 143, 255, 0.05);
 }
 .app__cursor {
   position: absolute;
@@ -1150,7 +1139,7 @@ a.chip:hover {
   inset-inline-end: 1.4em;
   width: 1.5em;
   height: 1.5em;
-  color: #f4f3ee;
+  color: #f3f3f4;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
 }
 
@@ -1162,9 +1151,9 @@ a.chip:hover {
   z-index: 4;
   width: 26.5em;
   border-radius: 1.1em;
-  background: #211d1b;
+  background: #1e1e20;
   box-shadow:
-    0 0 0 1px rgba(250, 251, 247, 0.11),
+    0 0 0 1px rgba(250, 250, 252, 0.11),
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     0 2.6em 5em -1.6em rgba(0, 0, 0, 0.85),
     -1.2em 0 3em -1.4em rgba(0, 0, 0, 0.6);
@@ -1198,7 +1187,7 @@ a.chip:hover {
   font-size: 1.45em;
   font-weight: 500;
   letter-spacing: -0.018em;
-  color: #f4f3ee;
+  color: #f3f3f4;
 }
 .drawer__sub {
   display: flex;
@@ -1209,7 +1198,7 @@ a.chip:hover {
   color: var(--a-muted);
 }
 .drawer__sub b {
-  color: #f4f3ee;
+  color: #f3f3f4;
   font-weight: 600;
 }
 .drawer__sub span {
@@ -1240,11 +1229,11 @@ a.chip:hover {
   overflow: hidden;
 }
 .stages .is-done {
-  color: #c9c6c0;
-  background: rgba(60, 199, 192, 0.1);
+  color: #c6c6ca;
+  background: rgba(90, 143, 255, 0.1);
 }
 .stages .is-on {
-  background: #027787;
+  background: #2260f8;
   color: #fff;
   font-weight: 500;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
@@ -1263,7 +1252,7 @@ a.chip:hover {
 }
 .kv dd {
   margin-block-start: 0.2em;
-  color: #f1efea;
+  color: #efeff0;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -1284,8 +1273,8 @@ a.chip:hover {
   height: 2.3em;
   flex: none;
   border-radius: 50%;
-  background: rgba(60, 199, 192, 0.13);
-  color: var(--a-teal);
+  background: rgba(90, 143, 255, 0.13);
+  color: var(--a-brand);
 }
 .task__icon svg {
   width: 1.15em;
@@ -1294,7 +1283,7 @@ a.chip:hover {
 .task__t {
   display: block;
   font-weight: 500;
-  color: #f1efea;
+  color: #efeff0;
 }
 .task__d {
   display: block;
@@ -1326,17 +1315,17 @@ a.chip:hover {
   font-size: 0.9em;
 }
 .note__by b {
-  color: #eceae5;
+  color: #eaeaeb;
   font-weight: 500;
 }
 .note p {
-  color: #dedcd6;
+  color: #dcdcdf;
 }
 .mention {
   padding: 0.05em 0.35em;
   border-radius: 0.3em;
-  background: rgba(60, 199, 192, 0.16);
-  color: #7fded8;
+  background: rgba(90, 143, 255, 0.16);
+  color: #b1cbff;
   font-weight: 500;
 }
 
@@ -1377,7 +1366,7 @@ a.chip:hover {
 }
 .statement em {
   font-style: normal;
-  color: var(--copper);
+  color: var(--brand);
 }
 
 /* ---- Product: what it does, job by job ----------------------------------- */
@@ -1505,7 +1494,7 @@ a.chip:hover {
   width: 1.15rem;
   height: 1.15rem;
   margin-block-start: 0.2rem;
-  color: var(--teal);
+  color: var(--brand);
   stroke-width: 2.4;
 }
 
@@ -1526,7 +1515,7 @@ a.chip:hover {
   box-shadow:
     inset 0 0 0 1px var(--line),
     inset 0 1px 0 #fff,
-    0 1px 2px rgba(26, 22, 20, 0.03);
+    0 1px 2px rgba(17, 17, 19, 0.03);
 }
 .card__icon {
   display: grid;
@@ -1568,7 +1557,7 @@ a.chip:hover {
   color: var(--night-muted);
 }
 .night .eyebrow {
-  color: var(--teal-soft);
+  color: var(--brand-soft);
 }
 .night .eyebrow__n {
   color: var(--night-faint);
@@ -1581,7 +1570,7 @@ a.chip:hover {
   color: var(--night-2-ink);
 }
 .night .ticks svg {
-  color: var(--teal-soft);
+  color: var(--brand-soft);
 }
 .night__cards {
   display: grid;
@@ -1604,7 +1593,7 @@ a.chip:hover {
   width: 1.4rem;
   height: 1.4rem;
   margin-block-end: 0.6rem;
-  color: var(--teal-soft);
+  color: var(--brand-soft);
   stroke-width: 1.7;
 }
 .night__card h3 {
@@ -1634,8 +1623,8 @@ a.chip:hover {
   background: var(--raised);
   box-shadow:
     inset 0 0 0 1px var(--line),
-    0 1px 2px rgba(26, 22, 20, 0.04),
-    0 24px 48px -32px rgba(60, 40, 20, 0.28);
+    0 1px 2px rgba(17, 17, 19, 0.04),
+    0 24px 48px -32px rgba(17, 17, 19, 0.28);
 }
 .plan--tint {
   background: var(--paper-2);
@@ -1659,8 +1648,8 @@ a.chip:hover {
 .plan__badge {
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  background: var(--teal-tint);
-  color: var(--teal-deep);
+  background: var(--brand-tint);
+  color: var(--brand-deep);
   font-size: 0.8125rem;
   font-weight: 500;
 }
@@ -1760,10 +1749,10 @@ a.chip:hover {
   gap: 1.5rem;
   padding: clamp(4rem, 9vw, 7.5rem) var(--gutter) clamp(5rem, 12vw, 10rem);
   border-radius: 1.5rem;
-  background: #1c2338 url("./art/dusk.webp") center bottom / cover;
+  background: #0f2247 url("./art/dusk.webp") center bottom / cover;
   text-align: center;
   color: #d9dbe4;
-  box-shadow: inset 0 0 0 1px rgba(26, 22, 20, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.3);
 }
 .closer > * {
   position: relative;
@@ -1774,7 +1763,7 @@ a.chip:hover {
   z-index: 0;
 }
 .closer .display {
-  color: #fbfaf6;
+  color: #fafafb;
   max-width: 12em;
 }
 .closer .lead {
@@ -1822,7 +1811,7 @@ a.chip:hover {
   transition: color 0.2s;
 }
 .footer__links a:hover {
-  color: var(--teal-soft);
+  color: var(--brand-soft);
 }
 .footer__about {
   display: grid;
@@ -1893,8 +1882,8 @@ a.chip:hover {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(50% 60% at 82% 8%, rgba(214, 138, 86, 0.3), transparent 72%),
-    radial-gradient(44% 56% at 10% 0%, rgba(3, 152, 158, 0.16), transparent 72%);
+    radial-gradient(50% 60% at 82% 8%, rgba(143, 176, 255, 0.34), transparent 72%),
+    radial-gradient(44% 56% at 10% 0%, rgba(34, 96, 248, 0.16), transparent 72%);
 }
 .guide-hero__inner {
   position: relative;
@@ -2008,7 +1997,7 @@ a.chip:hover {
   height: 0.4rem;
   margin-block-start: 0.65em;
   border-radius: 50%;
-  background: var(--teal);
+  background: var(--brand);
 }
 .bullets strong {
   font-weight: 500;
@@ -2034,7 +2023,7 @@ a.chip:hover {
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: var(--teal);
+  color: var(--brand);
   padding-block-start: 0.45rem;
 }
 .steps h3 {
@@ -2052,10 +2041,10 @@ a.chip:hover {
   max-width: 46rem;
   border-radius: 0.9rem;
   background: var(--night);
-  color: #e6e4de;
+  color: #e4e4e5;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 18px 36px -24px rgba(26, 22, 20, 0.6);
+    0 18px 36px -24px rgba(17, 17, 19, 0.6);
   overflow: hidden;
 }
 .code__bar {
@@ -2100,7 +2089,7 @@ a.chip:hover {
   tab-size: 2;
 }
 .code .cm {
-  color: #85827d;
+  color: #828285;
 }
 .table {
   max-width: 100%;
@@ -2127,14 +2116,14 @@ a.chip:hover {
   border-block-end: 0;
 }
 .table thead td {
-  background: rgba(26, 22, 20, 0.025);
+  background: rgba(17, 17, 19, 0.025);
 }
 .table thead th {
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--faint);
-  background: rgba(26, 22, 20, 0.025);
+  background: rgba(17, 17, 19, 0.025);
   white-space: nowrap;
 }
 .table tbody th {
@@ -2173,18 +2162,18 @@ a.chip:hover {
   max-width: 46rem;
   padding: 1.1rem 1.25rem;
   border-radius: 0.9rem;
-  background: var(--teal-tint);
-  color: #0b4f58;
+  background: var(--brand-tint);
+  color: #193d96;
 }
 .callout svg {
   width: 1.2rem;
   height: 1.2rem;
   margin-block-start: 0.15rem;
-  color: var(--teal);
+  color: var(--brand);
 }
 .callout strong {
   font-weight: 500;
-  color: #063f47;
+  color: #122f7b;
 }
 .callout--warn {
   background: var(--copper-tint);
@@ -2206,12 +2195,11 @@ a.chip:hover {
    Arabic letters join, so tracking must be zero; the faces sit smaller on the
    line than their Latin partners and need more leading. */
 :lang(ar) {
-  --font-sans: "Geist", "IBM Plex Sans Arabic", ui-sans-serif, system-ui,
-    "Segoe UI", Tahoma, sans-serif;
-  /* One Arabic face throughout, as in the app: the headlines are IBM Plex
-     Sans Arabic too, set heavier and smaller than the Latin serif. */
-  --font-display: "EB Garamond", "IBM Plex Sans Arabic", ui-sans-serif,
-    system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "Albert Sans", "Almarai", ui-sans-serif, system-ui, "Segoe UI",
+    Tahoma, sans-serif;
+  /* One Arabic face throughout: the headlines are Almarai too, set bold and
+     smaller where the Latin is light. */
+  --font-display: var(--font-sans);
 }
 :lang(ar) body,
 :lang(ar) .btn,
@@ -2236,7 +2224,7 @@ a.chip:hover {
 }
 :lang(ar) .display {
   letter-spacing: 0;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
 }
 :lang(ar) .display--xl {
