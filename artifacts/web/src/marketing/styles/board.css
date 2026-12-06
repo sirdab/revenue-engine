@@ -108,7 +108,7 @@
 }
 .tbl__row--head {
   height: 2.55em;
-  background: rgba(250, 251, 247, 0.022);
+  background: rgba(250, 250, 252, 0.022);
   color: var(--a-faint);
   font-size: 0.9em;
 }
@@ -124,7 +124,7 @@
   gap: 0.65em;
   min-width: 0;
   font-weight: 500;
-  color: #f1efea;
+  color: #efeff0;
 }
 .tbl__title span,
 .tbl__dim,
@@ -140,7 +140,7 @@
 .tbl__num {
   text-align: end;
   font-weight: 600;
-  color: #f1efea;
+  color: #efeff0;
 }
 .tbl__row--head .tbl__num {
   font-weight: 400;
@@ -151,7 +151,7 @@
   align-items: center;
   gap: 0.5em;
   min-width: 0;
-  color: #dedcd6;
+  color: #dcdcdf;
 }
 .tbl__stage svg {
   width: 1em;
@@ -178,7 +178,7 @@
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px var(--a-line-2);
   font-size: 0.86em;
-  color: #dedcd6;
+  color: #dcdcdf;
 }
 
 /* Forecast and funnel share their tiles and their chart card. */
@@ -193,7 +193,7 @@
   gap: 0.25em;
   padding: 0.85em 1.1em 0.95em;
   border-radius: 0.85em;
-  background: rgba(250, 251, 247, 0.03);
+  background: rgba(250, 250, 252, 0.03);
   box-shadow: inset 0 0 0 1px var(--a-line);
   min-width: 0;
 }
@@ -210,11 +210,11 @@
   font-size: 1.55em;
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: #f4f3ee;
+  color: #f3f3f4;
   font-variant-numeric: tabular-nums;
 }
-.tile--teal b {
-  color: var(--a-teal);
+.tile--blue b {
+  color: var(--a-brand);
 }
 .chart {
   flex: 1;
@@ -224,12 +224,12 @@
   margin: 0.85em 1.5em 1.2em;
   padding: 1.05em 1.2em 0.9em;
   border-radius: 0.85em;
-  background: rgba(250, 251, 247, 0.02);
+  background: rgba(250, 250, 252, 0.02);
   box-shadow: inset 0 0 0 1px var(--a-line);
 }
 .chart__t {
   font-weight: 600;
-  color: #f1efea;
+  color: #efeff0;
 }
 .chart__plot {
   flex: 1;
@@ -284,12 +284,12 @@
   flex: 1;
   height: calc(var(--h) * 100%);
   border-radius: 0.3em 0.3em 0 0;
-  background: #8b8884;
+  background: #88888b;
   transform-origin: bottom;
   transition: height 0.7s var(--spring);
 }
-.bar--teal {
-  background: #1b98a1;
+.bar--blue {
+  background: #2260f8;
 }
 .chart__legend {
   display: flex;
@@ -307,10 +307,10 @@
   width: 0.8em;
   height: 0.8em;
   border-radius: 0.2em;
-  background: #8b8884;
+  background: #88888b;
 }
-.swatch--teal {
-  background: #1b98a1;
+.swatch--blue {
+  background: #2260f8;
 }
 .funnel {
   display: grid;
@@ -329,7 +329,7 @@
 .funnel__name {
   grid-area: name;
   font-weight: 500;
-  color: #f1efea;
+  color: #efeff0;
 }
 .funnel__n {
   grid-area: n;
@@ -350,7 +350,7 @@
   width: calc(var(--w) * 100%);
   height: 100%;
   border-radius: 0.4em;
-  background: #1b98a1;
+  background: #2260f8;
   transform-origin: left;
 }
 [dir="rtl"] .funnel__track i {
@@ -359,7 +359,7 @@
 .funnel__pct {
   grid-area: pct;
   min-width: 2.6em;
-  color: #dedcd6;
+  color: #dcdcdf;
   font-size: 0.9em;
   text-align: end;
 }
@@ -373,7 +373,7 @@
   justify-items: center;
   align-content: start;
   padding-block-start: 6.2em;
-  background: rgba(12, 10, 9, 0.5);
+  background: rgba(10, 10, 13, 0.5);
   -webkit-backdrop-filter: blur(0.2em);
   backdrop-filter: blur(0.2em);
 }
@@ -381,7 +381,7 @@
   width: 37em;
   max-width: 88%;
   border-radius: 1em;
-  background: #24201d;
+  background: #212123;
   box-shadow:
     0 0 0 1px var(--a-line-2),
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
@@ -411,7 +411,7 @@
   background: none;
   font: inherit;
   font-size: 1.05em;
-  color: #f4f3ee;
+  color: #f3f3f4;
   -webkit-user-select: text;
   user-select: text;
 }
@@ -435,12 +435,12 @@
   height: 2.6em;
   padding-inline: 0.7em;
   border-radius: 0.55em;
-  color: #dedcd6;
+  color: #dcdcdf;
   white-space: nowrap;
 }
 .palette__row.is-on {
   background: var(--a-fill);
-  color: #f4f3ee;
+  color: #f3f3f4;
 }
 .palette__t {
   flex: 1;
@@ -482,7 +482,7 @@
 }
 .is-live [data-view]:not(.is-on):hover,
 .is-live [data-stage]:not(.is-on):hover {
-  color: #f4f3ee;
+  color: #f3f3f4;
 }
 .is-live .tbl__row:not(.tbl__row--head):hover,
 .is-live .palette__row:hover {
@@ -492,7 +492,7 @@
   transition: box-shadow 0.2s;
 }
 .is-live [data-board-search]:hover {
-  box-shadow: inset 0 0 0 1px rgba(250, 251, 247, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(250, 250, 252, 0.28);
 }
 @media (hover: hover) and (pointer: fine) {
   .is-live .board .deal[data-deal] {
@@ -552,18 +552,18 @@
     inset 0 0 0 1px var(--a-line-2),
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 1.9em 3em -0.9em rgba(0, 0, 0, 0.8),
-    0 0 0 0.3em rgba(60, 199, 192, 0.1);
+    0 0 0 0.3em rgba(90, 143, 255, 0.1);
   will-change: transform;
 }
 .board__col.is-target {
-  background: rgba(60, 199, 192, 0.05);
-  box-shadow: inset 0 0 0 1px rgba(60, 199, 192, 0.24);
+  background: rgba(90, 143, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(90, 143, 255, 0.24);
 }
 @keyframes landed {
   from {
     box-shadow:
-      inset 0 0 0 1px rgba(60, 199, 192, 0.85),
-      0 0 0 0.35em rgba(60, 199, 192, 0.2);
+      inset 0 0 0 1px rgba(90, 143, 255, 0.85),
+      0 0 0 0.35em rgba(90, 143, 255, 0.2);
   }
 }
 .deal--landed {
@@ -618,7 +618,7 @@
 .is-live .app__view.is-on .chart__m:nth-child(3) .bar {
   animation-delay: 0.16s;
 }
-.is-live .app__view.is-on .bar--teal {
+.is-live .app__view.is-on .bar--blue {
   animation-duration: 1.1s;
 }
 .is-live .app__view.is-on .funnel__track i {
@@ -651,8 +651,8 @@
 
 /* The tour's pointer is the shared one (styles/art.css); here it is light. */
 .app .ghost {
-  --ghost: #f4f3ee;
-  --ghost-ring: rgba(127, 222, 216, 0.9);
+  --ghost: #f3f3f4;
+  --ghost-ring: rgba(177, 203, 255, 0.9);
   --ghost-shadow: rgba(0, 0, 0, 0.6);
 }
 
@@ -673,16 +673,16 @@
   height: 0.5rem;
   flex: none;
   border-radius: 50%;
-  background: var(--teal-bright);
+  background: var(--brand-bright);
   animation: live 2.4s ease-out infinite;
 }
 @keyframes live {
   from {
-    box-shadow: 0 0 0 0 rgba(3, 152, 158, 0.55);
+    box-shadow: 0 0 0 0 rgba(34, 96, 248, 0.55);
   }
   70%,
   to {
-    box-shadow: 0 0 0 0.5rem rgba(3, 152, 158, 0);
+    box-shadow: 0 0 0 0.5rem rgba(34, 96, 248, 0);
   }
 }
 .app-hint__coarse {

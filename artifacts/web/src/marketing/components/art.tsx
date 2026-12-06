@@ -51,7 +51,7 @@ import { BrandMark } from "./brand";
 // copy. And every screen here is drawn after the real one: its labels are the
 // app's own.
 
-type Backdrop = "copper" | "greige" | "mauve" | "teal" | "sand" | "dusk";
+type Backdrop = "orange" | "slate" | "sky" | "blue" | "mist" | "dusk";
 
 function Frame({
   backdrop,
@@ -126,7 +126,7 @@ export function PipelineArt({ v }: { v: V["pipeline"] }) {
   const last = v.req.fields.length - 1;
   return (
     <Frame
-      backdrop="copper"
+      backdrop="blue"
       alt={v.alt}
       scene="pipeline"
       data={{ filled: v.req.filled[1], go: v.req.go, value: v.req.fields[last].v }}
@@ -186,7 +186,7 @@ export function PipelineArt({ v }: { v: V["pipeline"] }) {
 }
 
 const EVENT_ICON = {
-  call: { icon: Phone, tone: "teal", tab: "call" },
+  call: { icon: Phone, tone: "blue", tab: "call" },
   note: { icon: MessageSquare, tone: "mauve", tab: "note" },
   file: { icon: FileText, tone: "copper", tab: "history" },
   stage: { icon: History, tone: "sage", tab: "history" },
@@ -200,7 +200,7 @@ export function CustomersArt({ v }: { v: V["customers"] }) {
   // "Proposal-v2.pdf" with the searched word marked, wherever it falls.
   const at = s.file.name.indexOf(s.file.mark);
   return (
-    <Frame backdrop="mauve" alt={v.alt} scene="customers" data={{ person: s.person.q, file: s.file.q }}>
+    <Frame backdrop="sky" alt={v.alt} scene="customers" data={{ person: s.person.q, file: s.file.q }}>
       <div className="g v-person">
         <div className="v-person__body">
           <div className="g-row">
@@ -221,7 +221,7 @@ export function CustomersArt({ v }: { v: V["customers"] }) {
               </div>
             ))}
           </dl>
-          <span className="g-tag g-tag--teal" style={{ justifySelf: "start" }}>
+          <span className="g-tag g-tag--blue" style={{ justifySelf: "start" }}>
             {v.label}
           </span>
         </div>
@@ -320,14 +320,14 @@ const NODE_ICON = {
   slack: { icon: Hash, tone: "copper", id: "then" },
 } as const;
 
-const ROTA_TONES = ["teal", "copper", "mauve", "sage"];
+const ROTA_TONES = ["blue", "copper", "mauve", "sage"];
 
 export function AutomationArt({ v, team }: { v: V["automation"]; team: { id: string; name: string }[] }) {
   const first = v.runs[0];
   const name = (id: string) => team.find((person) => person.id === id)?.name ?? id;
   return (
     <Frame
-      backdrop="sand"
+      backdrop="mist"
       alt={v.alt}
       scene="automation"
       data={{ runs: v.runs, moved: v.moved, incoming: v.rule.incoming, team: v.rule.team.map(name) }}
@@ -513,7 +513,7 @@ export function InsightsArt({ v }: { v: V["insights"] }) {
     return slice;
   });
   return (
-    <Frame backdrop="teal" alt={v.alt} scene="insights">
+    <Frame backdrop="blue" alt={v.alt} scene="insights">
       <div className="g v-dash">
         <div className="g__head">
           <LayoutGrid />
@@ -645,7 +645,7 @@ export function InsightsArt({ v }: { v: V["insights"] }) {
 export function AskAiArt({ v }: { v: V["ai"] }) {
   const first = v.turns[0];
   return (
-    <Frame backdrop="greige" alt={v.alt} scene="ask-ai" data={{ turns: v.turns, thinking: v.thinking }}>
+    <Frame backdrop="slate" alt={v.alt} scene="ask-ai" data={{ turns: v.turns, thinking: v.thinking }}>
       <div className="g v-chat">
         <div className="g__head">
           <Sparkles />
@@ -715,7 +715,7 @@ export function AskAiArt({ v }: { v: V["ai"] }) {
 
 export function ImportArt({ v }: { v: V["import"] }) {
   return (
-    <Frame backdrop="copper" alt={v.alt} scene="import" data={{ review: v.review, go: v.go, busy: v.busy }}>
+    <Frame backdrop="orange" alt={v.alt} scene="import" data={{ review: v.review, go: v.go, busy: v.busy }}>
       <div className="g v-import">
         <div className="g__head">
           <FileSpreadsheet />
@@ -863,7 +863,7 @@ function Both({ en, ar, locale }: { en: string; ar: string; locale: Locale }) {
 export function LanguagesArt({ v, locale }: { v: V["lang"]; locale: Locale }) {
   const { en, ar } = BILINGUAL;
   return (
-    <Frame backdrop="mauve" alt={v.alt} scene="languages">
+    <Frame backdrop="sky" alt={v.alt} scene="languages">
       {/* The still: both languages, side by side. */}
       <div className="g v-lang" data-still>
         {(["en", "ar"] as const).map((lang) => {

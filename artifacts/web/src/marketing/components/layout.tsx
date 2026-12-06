@@ -59,7 +59,7 @@ function Nav({ c, locale, page }: PageProps) {
     <header className="nav" data-nav>
       <div className="nav__row">
         <a className="nav__tile nav__brand" href={home} aria-label={`${SITE.name}: ${c.common.home}`}>
-          <BrandMark className="nav__mark" />
+          <BrandMark bare className="nav__mark" />
           <span>{SITE.name}</span>
         </a>
         <div className="nav__tile nav__actions">
